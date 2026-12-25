@@ -29,19 +29,19 @@ export default function Hero({ city, timeZone, headline, description, status, ho
 
   return (
     <section id="top" className="surface-dark hero-section" aria-labelledby="hero-heading">
-      <div className="container">
-        <div className="hero-canvas">
-          <img
-            src={image.src}
-            alt={image.alt}
-            width={image.width}
-            height={image.height}
-            fetchPriority="high"
-            decoding="async"
-            className="hero-canvas-img"
-          />
-          <div className="hero-canvas-scrim" aria-hidden="true" />
+      <div className="hero-canvas">
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          fetchPriority="high"
+          decoding="async"
+          className="hero-canvas-img"
+        />
+        <div className="hero-canvas-scrim" aria-hidden="true" />
 
+        <div className="container hero-canvas-content">
           <div className="hero-canvas-top hero-animate">
             <p className="hero-top-status tabular" role="status" aria-live="polite">
               <span className={dotClass} aria-hidden="true" />
