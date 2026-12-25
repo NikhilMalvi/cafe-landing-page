@@ -42,25 +42,23 @@ export default function Hero({ city, timeZone, headline, description, status, ho
         <div className="hero-canvas-scrim" aria-hidden="true" />
 
         <div className="container hero-canvas-content">
-          <div className="hero-canvas-top hero-animate">
-            <p className="hero-top-status tabular" role="status" aria-live="polite">
-              <span className={dotClass} aria-hidden="true" />
-              <span>{status.label}</span>
-            </p>
-            <p className="hero-top-clock tabular">
-              {city} · {clock}
-            </p>
-          </div>
-
-          <div className="hero-canvas-bottom hero-animate-delay">
+          <div className="hero-canvas-bottom hero-animate">
             <div className="hero-headline-block">
+              <p className="hero-status-line tabular" role="status" aria-live="polite">
+                <span className={dotClass} aria-hidden="true" />
+                <span>{status.label}</span>
+                <span className="hero-status-sep" aria-hidden="true">·</span>
+                <span>{city} {clock}</span>
+              </p>
+
               <h1 id="hero-heading" className="heading-hero">
                 {headline}
               </h1>
+
               <p className="hero-description">{description}</p>
             </div>
 
-            <div className="hero-action-cluster">
+            <div className="hero-action-cluster hero-animate-delay">
               <div className="hero-actions">
                 <a href="#book" className="btn btn-primary">
                   Book a table

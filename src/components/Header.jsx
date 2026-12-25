@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 const NAV_ITEMS = [
   { label: 'Menu', href: '#menu' },
   { label: 'Our story', href: '#story' },
+  { label: 'Group tables', href: '#gatherings' },
   { label: 'Visit', href: '#visit' },
 ];
 
@@ -14,7 +15,7 @@ export default function Header({ cafeName }) {
   const toggleRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -49,13 +50,14 @@ export default function Header({ cafeName }) {
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
+  const solidHeader = scrolled || menuOpen;
 
   return (
     <header
       ref={headerRef}
-      className={`site-header surface-dark${scrolled ? ' is-scrolled' : ''}`}
+      className={`site-header surface-dark${solidHeader ? ' is-scrolled' : ''}${menuOpen ? ' is-menu-open' : ''}`}
     >
-      <div className="container header-inner">
+      <div className="container header-grid">
         <a href="#top" className="brand-link" onClick={closeMenu}>
           {cafeName}
         </a>
@@ -70,27 +72,30 @@ export default function Header({ cafeName }) {
               </li>
             ))}
           </ul>
-          <a href="#book" className="btn btn-primary">
-            Book a table
-          </a>
         </nav>
 
-        <button
-          ref={toggleRef}
-          type="button"
-          className="menu-toggle-btn"
-          aria-expanded={menuOpen}
-          aria-controls="mobile-navigation"
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          {menuOpen ? (
-            <X size={18} strokeWidth={1.5} aria-hidden="true" />
-          ) : (
-            <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
-          )}
-          <span>{menuOpen ? 'Close' : 'Menu'}</span>
-        </button>
+        <div className="header-actions">
+          <a href="#book" className="btn btn-primary header-cta">
+            Book a table
+          </a>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="menu-toggle-btn"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? (
+              <X size={18} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
+            )}
+            <span>{menuOpen ? 'Close' : 'Menu'}</span>
+          </button>
+        </div>
       </div>
 
       {menuOpen && (
