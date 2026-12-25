@@ -1,8 +1,10 @@
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 
 export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab, currency }) {
   const tabRefs = useRef([]);
+  const [sectionRef, visible] = useSectionReveal();
 
   const activeIndex = Math.max(
     0,
@@ -30,9 +32,14 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
   };
 
   return (
-    <section id="menu" className="surface-light section" aria-labelledby="menu-heading">
+    <section
+      ref={sectionRef}
+      id="menu"
+      className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
+      aria-labelledby="menu-heading"
+    >
       <div className="container">
-        <div className="menu-header">
+        <div className="menu-header anim-rise">
           <h2 id="menu-heading" className="heading-section">
             Menu through the day
           </h2>
@@ -85,8 +92,12 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
           className="menu-panel menu-panel-fade"
         >
           <ul className="menu-list">
-            {activeTab.items.map((item) => (
-              <li key={item.id} className="menu-row">
+            {activeTab.items.map((item, idx) => (
+              <li
+                key={item.id}
+                className="menu-row menu-row-enter"
+                style={{ '--stagger': `${idx * 40}ms` }}
+              >
                 <div className="menu-row-text">
                   <span className="menu-item-name">{item.name}</span>
                   <span className="menu-item-desc">{item.description}</span>
@@ -97,7 +108,7 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
           </ul>
 
           <figure className="menu-photo-column">
-            <div className="photo-frame menu-photo">
+            <div className="photo-frame menu-photo menu-photo-enter">
               <img
                 src={activeTab.image.src}
                 alt={activeTab.image.alt}

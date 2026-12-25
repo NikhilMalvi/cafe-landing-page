@@ -661,10 +661,19 @@ button {
   text-decoration-color: var(--caramel);
 }
 
+@keyframes heroBgSettle {
+  from {
+    transform: scale(1.045);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
 @keyframes heroEnter {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -672,12 +681,181 @@ button {
   }
 }
 
-.hero-animate {
-  animation: heroEnter var(--duration-enter) var(--ease) both;
+.hero-bg-settle {
+  animation: heroBgSettle 900ms var(--ease) both;
 }
 
-.hero-animate-delay {
-  animation: heroEnter var(--duration-enter) var(--ease) 80ms both;
+.anim-hero-1 {
+  animation: heroEnter 480ms var(--ease) 60ms both;
+}
+
+.anim-hero-2 {
+  animation: heroEnter 540ms var(--ease) 140ms both;
+}
+
+.anim-hero-3 {
+  animation: heroEnter 520ms var(--ease) 220ms both;
+}
+
+.anim-hero-4 {
+  animation: heroEnter 520ms var(--ease) 300ms both;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Section reveal choreography (main sections only — never header or footer)  */
+/* -------------------------------------------------------------------------- */
+.motion-clip-x {
+  overflow-x: clip;
+}
+
+.motion-section .anim-rise {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 540ms var(--ease) var(--stagger, 0ms),
+    transform 540ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section.is-in .anim-rise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-section .anim-panel-rise {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms var(--ease) var(--stagger, 0ms),
+    transform 600ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section.is-in .anim-panel-rise {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.motion-section .anim-media-settle {
+  opacity: 0;
+  transform: scale(1.035);
+  transition:
+    opacity 640ms var(--ease) var(--stagger, 0ms),
+    transform 760ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section.is-in .anim-media-settle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.motion-section .anim-wipe-left {
+  opacity: 0;
+  clip-path: inset(0 6% 0 0 round var(--radius-media));
+  transform: scale(1.025);
+  transition:
+    opacity 620ms var(--ease),
+    clip-path 740ms var(--ease),
+    transform 780ms var(--ease);
+}
+
+.motion-section.is-in .anim-wipe-left {
+  opacity: 1;
+  clip-path: inset(0 0 0 0 round var(--radius-media));
+  transform: scale(1);
+}
+
+.motion-section .anim-slide-left {
+  opacity: 0;
+  transform: translateX(-18px);
+  transition:
+    opacity 600ms var(--ease) var(--stagger, 0ms),
+    transform 620ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section .anim-slide-right {
+  opacity: 0;
+  transform: translateX(18px);
+  transition:
+    opacity 600ms var(--ease) var(--stagger, 0ms),
+    transform 620ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section.is-in .anim-slide-left,
+.motion-section.is-in .anim-slide-right {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.motion-section .anim-tile {
+  opacity: 0;
+  transform: translateY(16px) scale(0.985);
+  transition:
+    opacity 520ms var(--ease) var(--stagger, 0ms),
+    transform 540ms var(--ease) var(--stagger, 0ms);
+}
+
+.motion-section.is-in .anim-tile {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes menuRowEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-row-enter {
+  animation: menuRowEnter 320ms var(--ease) var(--stagger, 0ms) both;
+}
+
+@keyframes menuPhotoEnter {
+  from {
+    opacity: 0.4;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.menu-photo-enter img {
+  animation: menuPhotoEnter 420ms var(--ease) both;
+}
+
+@keyframes lightboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-image-enter {
+  animation: lightboxEnter 240ms var(--ease) both;
+}
+
+@keyframes confirmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-confirm {
+  animation: confirmEnter 320ms var(--ease) both;
 }
 
 @media (min-width: 768px) {
@@ -2218,10 +2396,29 @@ button {
     scroll-behavior: auto;
   }
 
-  .hero-animate,
-  .hero-animate-delay,
-  .menu-panel-fade {
+  .hero-bg-settle,
+  .anim-hero-1,
+  .anim-hero-2,
+  .anim-hero-3,
+  .anim-hero-4,
+  .menu-panel-fade,
+  .menu-row-enter,
+  .menu-photo-enter img,
+  .lightbox-image-enter,
+  .anim-confirm {
     animation: none;
+  }
+
+  .motion-section .anim-rise,
+  .motion-section .anim-panel-rise,
+  .motion-section .anim-media-settle,
+  .motion-section .anim-wipe-left,
+  .motion-section .anim-slide-left,
+  .motion-section .anim-slide-right,
+  .motion-section .anim-tile {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 
   *,

@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 
 export default function GallerySection({ photos }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const triggerRefs = useRef([]);
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const [sectionRef, visible] = useSectionReveal();
 
   const closeLightbox = () => {
     const prevIdx = selectedIndex;
@@ -74,12 +76,13 @@ export default function GallerySection({ photos }) {
 
   return (
     <section
+      ref={sectionRef}
       id="gallery"
-      className="surface-light section section-divider-light"
+      className={`surface-light section section-divider-light motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="gallery-heading"
     >
       <div className="container">
-        <div className="gallery-header">
+        <div className="gallery-header anim-rise">
           <h2 id="gallery-heading" className="heading-section">
             Inside the cafe
           </h2>
@@ -94,7 +97,8 @@ export default function GallerySection({ photos }) {
                 triggerRefs.current[index] = el;
               }}
               type="button"
-              className={`gallery-item-btn${photo.featured ? ' gallery-item-large' : ''}`}
+              className={`gallery-item-btn anim-tile${photo.featured ? ' gallery-item-large' : ''}`}
+              style={{ '--stagger': `${60 + index * 60}ms` }}
               aria-label={`View photo ${index + 1} of ${photos.length}: ${photo.alt}`}
               onClick={() => setSelectedIndex(index)}
             >
@@ -148,7 +152,7 @@ export default function GallerySection({ photos }) {
               alt={activePhoto.alt}
               width={activePhoto.width}
               height={activePhoto.height}
-              className="lightbox-image"
+              className="lightbox-image lightbox-image-enter"
             />
           </div>
 

@@ -37,28 +37,28 @@ export default function Hero({ city, timeZone, headline, description, status, ho
           height={image.height}
           fetchPriority="high"
           decoding="async"
-          className="hero-canvas-img"
+          className="hero-canvas-img hero-bg-settle"
         />
         <div className="hero-canvas-scrim" aria-hidden="true" />
 
         <div className="container hero-canvas-content">
-          <div className="hero-canvas-bottom hero-animate">
+          <div className="hero-canvas-bottom">
             <div className="hero-headline-block">
-              <p className="hero-status-line tabular" role="status" aria-live="polite">
+              <p className="hero-status-line tabular anim-hero-1" role="status" aria-live="polite">
                 <span className={dotClass} aria-hidden="true" />
                 <span>{status.label}</span>
                 <span className="hero-status-sep" aria-hidden="true">·</span>
                 <span>{city} {clock}</span>
               </p>
 
-              <h1 id="hero-heading" className="heading-hero">
+              <h1 id="hero-heading" className="heading-hero anim-hero-2">
                 {headline}
               </h1>
 
-              <p className="hero-description">{description}</p>
+              <p className="hero-description anim-hero-3">{description}</p>
             </div>
 
-            <div className="hero-action-cluster hero-animate-delay">
+            <div className="hero-action-cluster anim-hero-4">
               <div className="hero-actions">
                 <a href="#book" className="btn btn-primary">
                   Book a table

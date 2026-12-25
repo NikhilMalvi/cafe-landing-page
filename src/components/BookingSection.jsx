@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 import {
   formatTime12h,
   getScheduleForDate,
@@ -22,6 +23,7 @@ export default function BookingSection({ cafe, preset }) {
   const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
   const hoursConfigured = useMemo(() => hasConfiguredHours(cafe.hours), [cafe.hours]);
   const errorSummaryRef = useRef(null);
+  const [sectionRef, visible] = useSectionReveal();
 
   const [values, setValues] = useState({
     name: '',
@@ -226,9 +228,14 @@ export default function BookingSection({ cafe, preset }) {
   };
 
   return (
-    <section id="book" className="surface-dark section" aria-labelledby="book-heading">
+    <section
+      ref={sectionRef}
+      id="book"
+      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
+      aria-labelledby="book-heading"
+    >
       <div className="container booking-grid">
-        <div className="booking-intro">
+        <div className="booking-intro anim-rise">
           <h2 id="book-heading" className="heading-section">
             Book a table
           </h2>
@@ -238,29 +245,29 @@ export default function BookingSection({ cafe, preset }) {
           </p>
 
           <ol className="booking-steps">
-            <li className="booking-step-row">
+            <li className="booking-step-row anim-rise" style={{ '--stagger': '90ms' }}>
               <span className="booking-step-num tabular">1</span>
               <span>Pick a date and time within opening hours</span>
             </li>
-            <li className="booking-step-row">
+            <li className="booking-step-row anim-rise" style={{ '--stagger': '145ms' }}>
               <span className="booking-step-num tabular">2</span>
               <span>Open WhatsApp with your details filled in</span>
             </li>
-            <li className="booking-step-row">
+            <li className="booking-step-row anim-rise" style={{ '--stagger': '200ms' }}>
               <span className="booking-step-num tabular">3</span>
               <span>Send the message, confirmed when the cafe replies</span>
             </li>
           </ol>
 
-          <p className="booking-note tabular">
+          <p className="booking-note tabular anim-rise" style={{ '--stagger': '255ms' }}>
             <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
             <span>WhatsApp: {cafe.whatsappDisplay}</span>
           </p>
         </div>
 
-        <div className="booking-panel surface-white">
+        <div className="booking-panel surface-white anim-panel-rise" style={{ '--stagger': '100ms' }}>
           {submittedData ? (
-            <div className="booking-confirm" role="status" aria-live="polite">
+            <div className="booking-confirm anim-confirm" role="status" aria-live="polite">
               <h3 className="booking-confirm-title">
                 {submittedData.whatsappUrl ? 'Send your message in WhatsApp' : 'Booking message ready'}
               </h3>

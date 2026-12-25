@@ -1,6 +1,9 @@
 import { ArrowRight } from 'lucide-react';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 
 export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }) {
+  const [sectionRef, visible] = useSectionReveal();
+
   const handleSelect = (tabId) => {
     onSelectMenuTab(tabId);
     const menuEl = document.getElementById('menu');
@@ -9,12 +12,13 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
 
   return (
     <section
+      ref={sectionRef}
       id="rhythm"
-      className="surface-dark section"
+      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="rhythm-heading"
     >
       <div className="container">
-        <div className="rhythm-header">
+        <div className="rhythm-header anim-rise">
           <h2 id="rhythm-heading" className="heading-section">
             Three parts of the day
           </h2>
@@ -24,12 +28,16 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
         </div>
 
         <ul className="rhythm-grid">
-          {phases.map((phase) => {
+          {phases.map((phase, idx) => {
             const matchedTab = menuTabs.find((tab) => tab.id === phase.id);
             return (
-              <li key={phase.id} className="rhythm-item">
+              <li
+                key={phase.id}
+                className="rhythm-item anim-rise"
+                style={{ '--stagger': `${80 + idx * 80}ms` }}
+              >
                 {matchedTab?.image && (
-                  <div className="photo-frame rhythm-photo">
+                  <div className="photo-frame rhythm-photo anim-media-settle">
                     <img
                       src={matchedTab.image.src}
                       alt={matchedTab.image.alt}

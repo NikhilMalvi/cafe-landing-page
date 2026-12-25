@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { useSectionReveal } from '../hooks/useSectionReveal.js';
 
 export default function FaqSection({ faqs }) {
   const [openId, setOpenId] = useState(faqs[0]?.id ?? null);
+  const [sectionRef, visible] = useSectionReveal();
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -10,12 +12,13 @@ export default function FaqSection({ faqs }) {
 
   return (
     <section
+      ref={sectionRef}
       id="faq"
-      className="surface-light section"
+      className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="faq-heading"
     >
       <div className="container faq-layout">
-        <div className="faq-header">
+        <div className="faq-header anim-rise">
           <h2 id="faq-heading" className="heading-section">
             Good to know
           </h2>
@@ -25,13 +28,17 @@ export default function FaqSection({ faqs }) {
         </div>
 
         <ul className="faq-list">
-          {faqs.map((item) => {
+          {faqs.map((item, idx) => {
             const isOpen = openId === item.id;
             const panelId = `faq-panel-${item.id}`;
             const triggerId = `faq-trigger-${item.id}`;
 
             return (
-              <li key={item.id} className="faq-item">
+              <li
+                key={item.id}
+                className="faq-item anim-rise"
+                style={{ '--stagger': `${70 + idx * 50}ms` }}
+              >
                 <button
                   id={triggerId}
                   type="button"
