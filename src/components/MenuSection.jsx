@@ -34,9 +34,16 @@ export default function MenuSection({ tabs, currency, timeZone }) {
     <section id="menu" className="surface-light section" aria-labelledby="menu-heading">
       <div className="container">
         <div className="menu-header">
-          <h2 id="menu-heading" className="heading-section">
-            Menu through the day
-          </h2>
+          <div className="menu-heading-wrap">
+            <p className="section-index-row tabular">
+              <span>01</span>
+              <span className="section-index-rule" aria-hidden="true" />
+              <span>All-day board</span>
+            </p>
+            <h2 id="menu-heading" className="heading-section">
+              Menu through the day
+            </h2>
+          </div>
 
           <div className="menu-controls">
             <div className="tablist" role="tablist" aria-label="Menu time of day">
@@ -79,8 +86,11 @@ export default function MenuSection({ tabs, currency, timeZone }) {
           className="menu-panel menu-panel-fade"
         >
           <ul className="menu-list">
-            {activeTab.items.map((item) => (
+            {activeTab.items.map((item, idx) => (
               <li key={item.id} className="menu-row">
+                <span className="menu-row-num tabular">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
                 <div className="menu-row-text">
                   <span className="menu-item-name">{item.name}</span>
                   <span className="menu-item-desc">{item.description}</span>
@@ -90,16 +100,22 @@ export default function MenuSection({ tabs, currency, timeZone }) {
             ))}
           </ul>
 
-          <div className="photo-frame menu-photo">
-            <img
-              src={activeTab.image.src}
-              alt={activeTab.image.alt}
-              width={activeTab.image.width}
-              height={activeTab.image.height}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          <figure className="menu-photo-column">
+            <div className="photo-frame menu-photo">
+              <img
+                src={activeTab.image.src}
+                alt={activeTab.image.alt}
+                width={activeTab.image.width}
+                height={activeTab.image.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="menu-photo-caption tabular">
+              <span>{activeTab.label} service</span>
+              <span>{activeTab.windowLabel}</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>

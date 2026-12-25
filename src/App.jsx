@@ -32,6 +32,8 @@ export default function App() {
 
       <main id="main">
         <Hero
+          city={cafe.city}
+          timeZone={cafe.timeZone}
           headline={cafe.headline}
           description={cafe.oneLineDescription}
           status={status}
@@ -44,7 +46,7 @@ export default function App() {
           timeZone={cafe.timeZone}
         />
 
-        <StorySection story={cafe.story} />
+        <StorySection story={cafe.story} city={cafe.city} />
 
         <GallerySection photos={cafe.gallery} />
 

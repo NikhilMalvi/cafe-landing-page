@@ -76,6 +76,13 @@ export function getTodayIsoDate(timeZone) {
   return getCafeNow(timeZone).isoDate;
 }
 
+export function formatClockNow(timeZone) {
+  const { hour, minute } = getCafeNow(timeZone);
+  const period = hour >= 12 ? 'pm' : 'am';
+  const h12 = hour % 12 === 0 ? 12 : hour % 12;
+  return `${h12}:${String(minute).padStart(2, '0')} ${period}`;
+}
+
 export function getDefaultMenuTab(timeZone) {
   const { hour } = getCafeNow(timeZone);
   if (hour < 12) return 'morning';

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   formatTime12h,
   getScheduleForDate,
@@ -6,6 +7,8 @@ import {
   hasConfiguredHours,
   parseTimeToMinutes,
 } from '../utils/time.js';
+
+const QUICK_GUEST_OPTIONS = ['1', '2', '3', '4', '5'];
 
 export default function BookingSection({ cafe }) {
   const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
@@ -45,6 +48,13 @@ export default function BookingSection({ cafe }) {
     setValues((prev) => ({ ...prev, [field]: nextValue }));
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const selectQuickGuests = (count) => {
+    setValues((prev) => ({ ...prev, guests: count }));
+    if (errors.guests) {
+      setErrors((prev) => ({ ...prev, guests: undefined }));
     }
   };
 
@@ -152,14 +162,39 @@ export default function BookingSection({ cafe }) {
     <section id="book" className="surface-dark section" aria-labelledby="book-heading">
       <div className="container booking-grid">
         <div className="booking-intro">
-          <h2 id="book-heading" className="heading-section">
-            Book a table
-          </h2>
+          <div>
+            <p className="section-index-row tabular">
+              <span>04</span>
+              <span className="section-index-rule" aria-hidden="true" />
+              <span>Reservations</span>
+            </p>
+            <h2 id="book-heading" className="heading-section">
+              Book a table
+            </h2>
+          </div>
+
           <p className="booking-lead">
-            Enter your details and we will prepare a WhatsApp message for the cafe. Your table is confirmed only when the cafe replies.
+            Share your preferred date, time, and party size. We prepare a ready-to-send WhatsApp message directly for the cafe.
           </p>
+
+          <ol className="booking-steps">
+            <li className="booking-step-row">
+              <span className="booking-step-num tabular">01</span>
+              <span>Choose a date and time within opening hours</span>
+            </li>
+            <li className="booking-step-row">
+              <span className="booking-step-num tabular">02</span>
+              <span>Open WhatsApp with your details filled in</span>
+            </li>
+            <li className="booking-step-row">
+              <span className="booking-step-num tabular">03</span>
+              <span>Send the message — confirmed once the cafe replies</span>
+            </li>
+          </ol>
+
           <p className="booking-note tabular">
-            WhatsApp: {cafe.whatsappDisplay}
+            <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+            <span>WhatsApp: {cafe.whatsappDisplay}</span>
           </p>
         </div>
 
@@ -183,7 +218,8 @@ export default function BookingSection({ cafe }) {
                     rel="noopener noreferrer"
                     className="btn btn-primary"
                   >
-                    Open WhatsApp again
+                    <span>Open WhatsApp again</span>
+                    <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 )}
                 <button
@@ -311,6 +347,19 @@ export default function BookingSection({ cafe }) {
                 <label htmlFor="booking-guests" className="field-label">
                   Number of guests
                 </label>
+                <div className="guest-pills" role="group" aria-label="Quick guest selection">
+                  {QUICK_GUEST_OPTIONS.map((count) => (
+                    <button
+                      key={count}
+                      type="button"
+                      className="guest-pill-btn tabular"
+                      aria-pressed={values.guests === count}
+                      onClick={() => selectQuickGuests(count)}
+                    >
+                      {count}
+                    </button>
+                  ))}
+                </div>
                 <input
                   id="booking-guests"
                   name="guests"
@@ -319,7 +368,7 @@ export default function BookingSection({ cafe }) {
                   min={1}
                   max={20}
                   step={1}
-                  placeholder="2"
+                  placeholder="Or enter 1 to 20"
                   className="field-input tabular"
                   value={values.guests}
                   onChange={handleChange('guests')}
@@ -335,7 +384,8 @@ export default function BookingSection({ cafe }) {
               </div>
 
               <button type="submit" className="btn btn-primary btn-full">
-                Send booking on WhatsApp
+                <span>Send booking on WhatsApp</span>
+                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>
 
               <p className="form-helper-bottom">

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Menu', href: '#menu' },
@@ -37,7 +37,8 @@ export default function Header({ cafeName }) {
     <header className={`site-header surface-dark${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container header-inner">
         <a href="#top" className="brand-link" onClick={closeMenu}>
-          {cafeName}
+          <span className="brand-dot" aria-hidden="true" />
+          <span>{cafeName}</span>
         </a>
 
         <nav className="desktop-nav" aria-label="Primary">
@@ -51,7 +52,7 @@ export default function Header({ cafeName }) {
             ))}
           </ul>
           <a href="#book" className="btn btn-primary">
-            Book a table
+            <span>Book a table</span>
           </a>
         </nav>
 
@@ -64,7 +65,11 @@ export default function Header({ cafeName }) {
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setMenuOpen((prev) => !prev)}
         >
-          {menuOpen ? <X size={18} strokeWidth={1.5} aria-hidden="true" /> : <Menu size={18} strokeWidth={1.5} aria-hidden="true" />}
+          {menuOpen ? (
+            <X size={18} strokeWidth={1.5} aria-hidden="true" />
+          ) : (
+            <Menu size={18} strokeWidth={1.5} aria-hidden="true" />
+          )}
           <span>{menuOpen ? 'Close' : 'Menu'}</span>
         </button>
       </div>
@@ -80,7 +85,8 @@ export default function Header({ cafeName }) {
               {NAV_ITEMS.map((item) => (
                 <li key={item.href}>
                   <a href={item.href} className="mobile-menu-link" onClick={closeMenu}>
-                    {item.label}
+                    <span>{item.label}</span>
+                    <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </li>
               ))}

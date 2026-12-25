@@ -1,4 +1,4 @@
-export default function StorySection({ story }) {
+export default function StorySection({ story, city }) {
   return (
     <section
       id="story"
@@ -20,10 +20,33 @@ export default function StorySection({ story }) {
         </div>
 
         <div className="story-copy">
-          <h2 id="story-heading" className="heading-section">
-            {story.heading}
-          </h2>
+          <div>
+            <p className="section-index-row tabular">
+              <span>02</span>
+              <span className="section-index-rule" aria-hidden="true" />
+              <span>The cafe</span>
+            </p>
+            <h2 id="story-heading" className="heading-section">
+              {story.heading}
+            </h2>
+          </div>
+
           <p className="story-body">{story.text}</p>
+
+          <dl className="story-facts">
+            <div className="story-fact-row">
+              <dt className="story-fact-label">Location</dt>
+              <dd className="story-fact-value">{city}</dd>
+            </div>
+            <div className="story-fact-row">
+              <dt className="story-fact-label">Service</dt>
+              <dd className="story-fact-value">Morning · Afternoon · Evening</dd>
+            </div>
+            <div className="story-fact-row">
+              <dt className="story-fact-label">Table bookings</dt>
+              <dd className="story-fact-value">Confirmed via WhatsApp reply</dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>

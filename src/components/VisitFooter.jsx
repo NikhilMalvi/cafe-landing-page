@@ -26,6 +26,11 @@ export default function VisitFooter({ cafe }) {
     >
       <div className="container">
         <div className="visit-header">
+          <p className="section-index-row tabular">
+            <span>05</span>
+            <span className="section-index-rule" aria-hidden="true" />
+            <span>Location and hours</span>
+          </p>
           <h2 id="visit-heading" className="heading-section">
             Visit us
           </h2>
@@ -54,9 +59,7 @@ export default function VisitFooter({ cafe }) {
               })}
             </ul>
             {!cafe.timeZone && (
-              <p className="placeholder-notice">
-                Time zone: {cafe.timeZoneLabel}
-              </p>
+              <p className="placeholder-notice">Time zone: {cafe.timeZoneLabel}</p>
             )}
           </div>
 
@@ -138,6 +141,10 @@ export default function VisitFooter({ cafe }) {
             )}
           </div>
         </div>
+
+        <p className="footer-wordmark" aria-hidden="true">
+          {cafe.name}
+        </p>
 
         <div className="footer-bottom">
           <span>
