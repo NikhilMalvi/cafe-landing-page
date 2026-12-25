@@ -22,7 +22,7 @@ export default function StorySection({ story, city }) {
         <div className="story-copy">
           <div>
             <p className="section-index-row tabular">
-              <span>02</span>
+              <span>03</span>
               <span className="section-index-rule" aria-hidden="true" />
               <span>The cafe</span>
             </p>

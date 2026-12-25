@@ -60,7 +60,7 @@ export default function GallerySection({ photos }) {
         <div className="gallery-header">
           <div>
             <p className="section-index-row tabular">
-              <span>03</span>
+              <span>05</span>
               <span className="section-index-rule" aria-hidden="true" />
               <span>Atmosphere</span>
             </p>

@@ -164,7 +164,7 @@ export default function BookingSection({ cafe }) {
         <div className="booking-intro">
           <div>
             <p className="section-index-row tabular">
-              <span>04</span>
+              <span>08</span>
               <span className="section-index-rule" aria-hidden="true" />
               <span>Reservations</span>
             </p>

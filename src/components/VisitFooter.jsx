@@ -27,7 +27,7 @@ export default function VisitFooter({ cafe }) {
       <div className="container">
         <div className="visit-header">
           <p className="section-index-row tabular">
-            <span>05</span>
+            <span>09</span>
             <span className="section-index-rule" aria-hidden="true" />
             <span>Location and hours</span>
           </p>
@@ -145,6 +145,17 @@ export default function VisitFooter({ cafe }) {
         <p className="footer-wordmark" aria-hidden="true">
           {cafe.name}
         </p>
+
+        <nav className="footer-quick-nav" aria-label="Page sections">
+          <a href="#menu" className="footer-nav-link">Menu</a>
+          <a href="#rhythm" className="footer-nav-link">Daily rhythm</a>
+          <a href="#story" className="footer-nav-link">Our story</a>
+          <a href="#craft" className="footer-nav-link">Craft</a>
+          <a href="#gallery" className="footer-nav-link">Gallery</a>
+          <a href="#gatherings" className="footer-nav-link">Group tables</a>
+          <a href="#faq" className="footer-nav-link">Good to know</a>
+          <a href="#book" className="footer-nav-link">Book a table</a>
+        </nav>
 
         <div className="footer-bottom">
           <span>

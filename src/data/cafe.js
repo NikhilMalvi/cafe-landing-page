@@ -175,6 +175,33 @@ export const cafe = {
     },
   ],
 
+  dailyRhythm: [
+    {
+      id: 'morning',
+      step: '01',
+      title: 'Morning',
+      window: 'Before 12 pm',
+      summary: '[Describe your morning pace — first pours, warm bakes, and sunlit tables.]',
+      cta: 'See morning menu',
+    },
+    {
+      id: 'afternoon',
+      step: '02',
+      title: 'Afternoon',
+      window: '12 pm to 5 pm',
+      summary: '[Describe midday service — cold drinks, light plates, and unhurried lunches.]',
+      cta: 'See afternoon menu',
+    },
+    {
+      id: 'evening',
+      step: '03',
+      title: 'Evening',
+      window: 'After 5 pm',
+      summary: '[Describe dusk at the cafe — dimmed brass lamps, late pours, and sweets.]',
+      cta: 'See evening menu',
+    },
+  ],
+
   story: {
     heading: 'Our story',
     // Keep up to 60 words.
@@ -185,6 +212,43 @@ export const cafe = {
       width: 960,
       height: 1280,
     },
+  },
+
+  craft: {
+    heading: 'What goes into the cup',
+    intro: '[Share one or two calm lines about how you source beans, bake daily, and shape the room.]',
+    image: {
+      src: '/images/craft-beans.jpg',
+      alt: 'Freshly roasted whole coffee beans in a matte stoneware bowl with a brushed brass scoop on dark walnut',
+      width: 1280,
+      height: 960,
+    },
+    pillars: [
+      {
+        id: 'beans',
+        title: 'Coffee and beans',
+        meta: '[ROASTER OR ORIGIN]',
+        description: '[Note your house espresso blend, filter origins, or brewing approach.]',
+      },
+      {
+        id: 'bakery',
+        title: 'Bakehouse and kitchen',
+        meta: '[BAKERY OR PREP NOTE]',
+        description: '[Mention fresh morning pastries, bread source, or small daily plates.]',
+      },
+      {
+        id: 'milk-tea',
+        title: 'Milk and tea',
+        meta: '[DAIRY / PLANT / TEA]',
+        description: '[List milk alternatives, loose-leaf teas, or seasonal non-coffee pours.]',
+      },
+      {
+        id: 'room',
+        title: 'The room',
+        meta: '[SEATING AND AMBIENCE]',
+        description: '[Note seating style, acoustic mood, natural daylight, or counter seats.]',
+      },
+    ],
   },
 
   gallery: [
@@ -223,6 +287,51 @@ export const cafe = {
       alt: 'Late-afternoon walnut booth lit warmly by a small brushed brass table lamp',
       width: 1280,
       height: 960,
+    },
+  ],
+
+  gatherings: {
+    heading: 'Group tables and small gatherings',
+    description: '[Describe whether you welcome larger tables, quiet team mornings, birthdays, tastings, or private evening bookings.]',
+    image: {
+      src: '/images/gatherings-table.jpg',
+      alt: 'Long walnut communal table set with six stoneware cups, linen napkins, and glowing brass lamps',
+      width: 1280,
+      height: 960,
+    },
+    details: [
+      { label: 'Group size', value: '[MIN – MAX GUESTS]' },
+      { label: 'Preferred windows', value: '[DAYS OR TIME WINDOWS]' },
+      { label: 'Menu options', value: '[SHARING MENU / A LA CARTE]' },
+      { label: 'Advance notice', value: '[HOW FAR AHEAD TO MESSAGE]' },
+    ],
+  },
+
+  faqs: [
+    {
+      id: 'walk-ins',
+      question: 'Do you accept walk-ins or only bookings?',
+      answer: '[Add your walk-in vs reservation policy — for example, whether counter seats stay open for walk-ins.]',
+    },
+    {
+      id: 'wifi',
+      question: 'Is Wi-Fi available for working or reading?',
+      answer: '[Add your Wi-Fi, power outlet, and laptop seating policy across morning, afternoon, and evening.]',
+    },
+    {
+      id: 'dietary',
+      question: 'Do you offer plant-based or allergen-friendly options?',
+      answer: '[List available plant milks, vegan or gluten-friendly dishes, and how guests should flag allergies.]',
+    },
+    {
+      id: 'parking',
+      question: 'How about parking and public transit?',
+      answer: '[Add nearest station, bus stop, street parking, or cycle rack details for visitors.]',
+    },
+    {
+      id: 'pets',
+      question: 'Are pets and outdoor seating available?',
+      answer: '[Specify whether pets are welcome indoors or on a terrace, and whether outdoor tables exist.]',
     },
   ],
 

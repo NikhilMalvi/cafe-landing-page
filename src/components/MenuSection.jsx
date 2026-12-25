@@ -1,8 +1,6 @@
-import { useRef, useState } from 'react';
-import { getDefaultMenuTab } from '../utils/time.js';
+import { useRef } from 'react';
 
-export default function MenuSection({ tabs, currency, timeZone }) {
-  const [activeId, setActiveId] = useState(() => getDefaultMenuTab(timeZone));
+export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
   const tabRefs = useRef([]);
 
   const activeIndex = Math.max(
@@ -25,7 +23,7 @@ export default function MenuSection({ tabs, currency, timeZone }) {
 
     if (nextIndex !== null) {
       event.preventDefault();
-      setActiveId(tabs[nextIndex].id);
+      onTabChange(tabs[nextIndex].id);
       tabRefs.current[nextIndex]?.focus();
     }
   };
@@ -62,7 +60,7 @@ export default function MenuSection({ tabs, currency, timeZone }) {
                     aria-controls={`panel-${tab.id}`}
                     tabIndex={selected ? 0 : -1}
                     className="tab-btn"
-                    onClick={() => setActiveId(tab.id)}
+                    onClick={() => onTabChange(tab.id)}
                     onKeyDown={(event) => handleKeyDown(event, index)}
                   >
                     {tab.label}
