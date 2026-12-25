@@ -32,7 +32,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
         </div>
 
         <div className="visit-grid">
-          <div>
+          <div className="visit-panel">
             <h3 className="visit-subheading">Opening hours</h3>
             <ul className="hours-list">
               {cafe.hours.map((entry) => {
@@ -58,7 +58,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
             </p>
           </div>
 
-          <div className="visit-details">
+          <div className="visit-panel visit-details">
             <div className="detail-block">
               <h3 className="visit-subheading">Address</h3>
               <p className="detail-value">{cafe.address}</p>

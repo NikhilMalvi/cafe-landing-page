@@ -84,20 +84,22 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
           tabIndex={0}
           className="menu-panel menu-panel-fade"
         >
-          <ul className="menu-list">
-            {activeTab.items.map((item) => (
-              <li key={item.id} className="menu-row">
-                <div className="menu-row-text">
-                  <span className="menu-item-name">{item.name}</span>
-                  <span className="menu-item-desc">{item.description}</span>
-                </div>
-                <span className="menu-item-price tabular">{item.price}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="menu-sheet-container">
+            <ul className="menu-list">
+              {activeTab.items.map((item) => (
+                <li key={item.id} className="menu-row">
+                  <div className="menu-row-text">
+                    <span className="menu-item-name">{item.name}</span>
+                    <span className="menu-item-desc">{item.description}</span>
+                  </div>
+                  <span className="menu-item-price tabular">{item.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          <figure className="menu-photo-column">
-            <div className="photo-frame menu-photo">
+          <figure className="menu-photo-column menu-photo-container">
+            <div className="menu-photo">
               <img
                 src={activeTab.image.src}
                 alt={activeTab.image.alt}

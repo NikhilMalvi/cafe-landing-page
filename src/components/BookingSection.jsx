@@ -237,25 +237,27 @@ export default function BookingSection({ cafe, preset }) {
             Choose a date, time, and party size. We prepare a WhatsApp message with your booking details ready to send.
           </p>
 
-          <ol className="booking-steps">
-            <li className="booking-step-row">
-              <span className="booking-step-num tabular">1</span>
-              <span>Pick a date and time within opening hours</span>
-            </li>
-            <li className="booking-step-row">
-              <span className="booking-step-num tabular">2</span>
-              <span>Open WhatsApp with your details filled in</span>
-            </li>
-            <li className="booking-step-row">
-              <span className="booking-step-num tabular">3</span>
-              <span>Send the message. Confirmed once the cafe replies.</span>
-            </li>
-          </ol>
+          <div className="booking-steps-panel">
+            <ol className="booking-steps">
+              <li className="booking-step-row">
+                <span className="booking-step-num tabular">1</span>
+                <span>Pick a date and time within opening hours</span>
+              </li>
+              <li className="booking-step-row">
+                <span className="booking-step-num tabular">2</span>
+                <span>Open WhatsApp with your details filled in</span>
+              </li>
+              <li className="booking-step-row">
+                <span className="booking-step-num tabular">3</span>
+                <span>Send the message. Confirmed once the cafe replies.</span>
+              </li>
+            </ol>
 
-          <p className="booking-note tabular">
-            <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
-            <span>WhatsApp: {cafe.whatsappDisplay}</span>
-          </p>
+            <p className="booking-note tabular">
+              <MessageCircle size={16} strokeWidth={1.5} aria-hidden="true" />
+              <span>WhatsApp: {cafe.whatsappDisplay}</span>
+            </p>
+          </div>
         </div>
 
         <div className="booking-panel surface-white">
