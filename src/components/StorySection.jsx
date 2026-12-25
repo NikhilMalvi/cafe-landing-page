@@ -1,13 +1,20 @@
+import { useReveal } from '../hooks/useReveal.js';
+
 export default function StorySection({ story, city }) {
+  const [ref, visible] = useReveal(0.14);
+
   return (
     <section
       id="story"
       className="surface-light section section-divider-light"
       aria-labelledby="story-heading"
     >
-      <div className="container story-grid">
+      <div
+        ref={ref}
+        className={`container story-grid reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="story-photo-wrap">
-          <div className="photo-frame story-photo">
+          <div className="photo-frame story-photo image-zoom-frame">
             <img
               src={story.image.src}
               alt={story.image.alt}

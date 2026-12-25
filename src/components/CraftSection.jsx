@@ -1,11 +1,18 @@
+import { useReveal } from '../hooks/useReveal.js';
+
 export default function CraftSection({ craft }) {
+  const [ref, visible] = useReveal(0.14);
+
   return (
     <section
       id="craft"
       className="surface-light section section-divider-light"
       aria-labelledby="craft-heading"
     >
-      <div className="container">
+      <div
+        ref={ref}
+        className={`container reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="craft-header">
           <div>
             <p className="section-index-row tabular">
@@ -23,7 +30,11 @@ export default function CraftSection({ craft }) {
         <div className="craft-layout">
           <div className="craft-pillars">
             {craft.pillars.map((pillar, idx) => (
-              <div key={pillar.id} className="craft-pillar">
+              <div
+                key={pillar.id}
+                className="craft-pillar"
+                style={{ '--delay': `${idx * 60}ms` }}
+              >
                 <div className="craft-pillar-top tabular">
                   <span className="craft-pillar-num">
                     {String(idx + 1).padStart(2, '0')}
@@ -36,7 +47,7 @@ export default function CraftSection({ craft }) {
             ))}
           </div>
 
-          <div className="photo-frame craft-photo">
+          <div className="photo-frame craft-photo image-zoom-frame">
             <img
               src={craft.image.src}
               alt={craft.image.alt}

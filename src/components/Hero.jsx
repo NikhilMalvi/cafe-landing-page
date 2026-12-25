@@ -4,6 +4,7 @@ import { formatClockNow } from '../utils/time.js';
 
 export default function Hero({ city, timeZone, headline, description, status, image }) {
   const [clock, setClock] = useState(() => formatClockNow(timeZone));
+  const [parallaxY, setParallaxY] = useState(0);
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -12,20 +13,42 @@ export default function Hero({ city, timeZone, headline, description, status, im
     return () => window.clearInterval(id);
   }, [timeZone]);
 
-  const dotClass =
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    let rafId = null;
+    const onScroll = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        const y = Math.min(48, Math.max(0, window.scrollY * 0.08));
+        setParallaxY(y);
+      });
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
+  const liveDotClass =
     status.isOpen === true
-      ? 'status-dot is-open'
+      ? 'status-dot is-open is-live'
       : status.isOpen === false
         ? 'status-dot is-closed'
         : 'status-dot';
 
   return (
-    <section id="top" className="surface-dark hero-section" aria-labelledby="hero-heading">
+    <section id="top" className="surface-dark hero-section grain-surface" aria-labelledby="hero-heading">
       <div className="hero-top-band">
         <div className="container hero-stage">
           <div className="hero-copy hero-animate">
-            <p className="hero-eyebrow tabular">
-              <span className={dotClass} aria-hidden="true" />
+            <p className="hero-eyebrow tabular" role="status" aria-live="polite">
+              <span className={liveDotClass} aria-hidden="true" />
               <span>{status.label}</span>
             </p>
 
@@ -36,7 +59,7 @@ export default function Hero({ city, timeZone, headline, description, status, im
             <p className="hero-description">{description}</p>
 
             <div className="hero-actions">
-              <a href="#book" className="btn btn-primary">
+              <a href="#book" className="btn btn-primary btn-sheen">
                 Book a table
               </a>
               <a href="#menu" className="btn btn-secondary-dark">
@@ -55,6 +78,8 @@ export default function Hero({ city, timeZone, headline, description, status, im
               height={image.height}
               fetchPriority="high"
               decoding="async"
+              className="hero-parallax-img"
+              style={{ transform: `translate3d(0, ${parallaxY}px, 0) scale(1.06)` }}
             />
           </div>
         </div>
@@ -64,11 +89,11 @@ export default function Hero({ city, timeZone, headline, description, status, im
         <div className="container hero-meta-inner">
           <div className="hero-meta-group tabular">
             <span className="hero-status">
-              <span className={dotClass} aria-hidden="true" />
+              <span className="status-dot is-open" aria-hidden="true" />
               <span>{city}</span>
             </span>
             <span className="hero-meta-sep" aria-hidden="true">/</span>
-            <span>Local time {clock}</span>
+            <span>Cafe time {clock}</span>
             <span className="hero-meta-sep" aria-hidden="true">/</span>
             <span>Morning · Afternoon · Evening</span>
           </div>

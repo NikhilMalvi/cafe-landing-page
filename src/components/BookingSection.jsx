@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
-import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import { useMemo, useRef, useState } from 'react';
+import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 import {
   formatTime12h,
   getScheduleForDate,
@@ -9,10 +10,19 @@ import {
 } from '../utils/time.js';
 
 const QUICK_GUEST_OPTIONS = ['1', '2', '3', '4', '5'];
+const FIELD_LABELS = {
+  name: 'Name',
+  phone: 'Phone number',
+  date: 'Date',
+  time: 'Time',
+  guests: 'Number of guests',
+};
 
-export default function BookingSection({ cafe }) {
+export default function BookingSection({ cafe, sectionNumber = '09' }) {
   const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
   const hoursConfigured = useMemo(() => hasConfiguredHours(cafe.hours), [cafe.hours]);
+  const [ref, visible] = useReveal(0.08);
+  const errorSummaryRef = useRef(null);
 
   const [values, setValues] = useState({
     name: '',
@@ -43,6 +53,8 @@ export default function BookingSection({ cafe }) {
     return `${selectedSchedule.day}: ${formatTime12h(selectedSchedule.open)} to ${formatTime12h(selectedSchedule.close)}`;
   }, [hoursConfigured, selectedSchedule]);
 
+  const errorEntries = Object.entries(errors).filter(([, msg]) => Boolean(msg));
+
   const handleChange = (field) => (event) => {
     const nextValue = event.target.value;
     setValues((prev) => ({ ...prev, [field]: nextValue }));
@@ -58,18 +70,26 @@ export default function BookingSection({ cafe }) {
     }
   };
 
+  const focusField = (fieldKey) => {
+    const el = document.getElementById(`booking-${fieldKey}`);
+    if (el) {
+      el.focus();
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
   const validate = () => {
     const nextErrors = {};
 
     if (!values.name.trim() || values.name.trim().length < 2) {
-      nextErrors.name = 'Enter your name';
+      nextErrors.name = 'Enter your full name';
     }
 
     const phoneDigits = values.phone.replace(/\D/g, '');
     if (!values.phone.trim()) {
       nextErrors.phone = 'Enter your phone number';
     } else if (phoneDigits.length < 7) {
-      nextErrors.phone = 'Enter a valid phone number';
+      nextErrors.phone = 'Enter a valid phone number with country code';
     }
 
     if (!values.date) {
@@ -126,11 +146,17 @@ export default function BookingSection({ cafe }) {
   const handleSubmit = (event) => {
     event.preventDefault();
     const validationErrors = validate();
-    if (Object.keys(validationErrors).length > 0) {
+    const errorKeys = Object.keys(validationErrors);
+    if (errorKeys.length > 0) {
       setErrors(validationErrors);
-      const firstKey = Object.keys(validationErrors)[0];
-      const fieldEl = document.getElementById(`booking-${firstKey}`);
-      fieldEl?.focus();
+      if (errorKeys.length > 1) {
+        window.requestAnimationFrame(() => {
+          errorSummaryRef.current?.focus();
+          errorSummaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      } else {
+        focusField(errorKeys[0]);
+      }
       return;
     }
 
@@ -159,12 +185,15 @@ export default function BookingSection({ cafe }) {
   };
 
   return (
-    <section id="book" className="surface-dark section" aria-labelledby="book-heading">
-      <div className="container booking-grid">
+    <section id="book" className="surface-dark section grain-surface" aria-labelledby="book-heading">
+      <div
+        ref={ref}
+        className={`container booking-grid reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="booking-intro">
           <div>
             <p className="section-index-row tabular">
-              <span>08</span>
+              <span>{sectionNumber}</span>
               <span className="section-index-rule" aria-hidden="true" />
               <span>Reservations</span>
             </p>
@@ -200,14 +229,17 @@ export default function BookingSection({ cafe }) {
 
         <div className="booking-panel surface-white">
           {submittedData ? (
-            <div className="booking-confirm" role="status" aria-live="polite">
+            <div className="booking-confirm confirm-enter" role="status" aria-live="polite">
+              <span className="confirm-badge" aria-hidden="true">
+                <Check size={18} strokeWidth={2} />
+              </span>
               <h3 className="booking-confirm-title">
                 {submittedData.whatsappUrl ? 'Send your message in WhatsApp' : 'Booking message ready'}
               </h3>
               <p className="booking-confirm-text">
                 {submittedData.whatsappUrl
                   ? 'WhatsApp opened in a new tab with your details filled in. Press send there. Your table is confirmed only when the cafe replies.'
-                  : 'Add the real WhatsApp number in src/data/cafe.js to open WhatsApp automatically. Once connected, press send in WhatsApp — your table is confirmed only when the cafe replies.'}
+                  : 'Sample mode: enter your real WhatsApp number in src/data/cafe.js to launch WhatsApp directly. Your table is confirmed only when the cafe replies.'}
               </p>
               <div className="booking-summary tabular">{submittedData.message}</div>
               <div className="booking-confirm-actions">
@@ -216,7 +248,7 @@ export default function BookingSection({ cafe }) {
                     href={submittedData.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-sheen"
                   >
                     <span>Open WhatsApp again</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -240,6 +272,33 @@ export default function BookingSection({ cafe }) {
             </div>
           ) : (
             <form className="booking-form" onSubmit={handleSubmit} noValidate>
+              {errorEntries.length > 1 && (
+                <div
+                  ref={errorSummaryRef}
+                  className="error-summary"
+                  role="alert"
+                  aria-labelledby="booking-error-summary-title"
+                  tabIndex={-1}
+                >
+                  <p id="booking-error-summary-title" className="error-summary-title">
+                    Please fix {errorEntries.length} details before continuing:
+                  </p>
+                  <ul className="error-summary-list">
+                    {errorEntries.map(([fieldKey, message]) => (
+                      <li key={fieldKey}>
+                        <button
+                          type="button"
+                          className="error-summary-link"
+                          onClick={() => focusField(fieldKey)}
+                        >
+                          <span>{FIELD_LABELS[fieldKey]}:</span> {message}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
               <div className="field">
                 <label htmlFor="booking-name" className="field-label">
                   Name
@@ -383,7 +442,7 @@ export default function BookingSection({ cafe }) {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary btn-full">
+              <button type="submit" className="btn btn-primary btn-sheen btn-full">
                 <span>Send booking on WhatsApp</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>

@@ -1,6 +1,8 @@
-# Cafe Landing Page
+# Linden House — Cafe Landing Page
 
-Single-page React landing page built with Vite, following the **one cafe through the day** palette (`#0A1514` Night green, `#F5F5F3` Paper, `#CA8E46` Caramel) and typography (`Lora` 600 + `Geist` 400/500).
+Single-page React landing page built with Vite using the **one cafe through the day** palette (`#0A1514` Night green, `#F5F5F3` Paper, `#CA8E46` Caramel, `#E11D48` for form errors), `Lora` 600 + `Geist` 400/500 typography, and cohesive editorial cafe photography.
+
+> **Sample preview data:** The site is currently populated with fictional sample data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, and booking-hours rule works out of the box. Replace it with your real cafe details before publishing.
 
 ## Run locally
 
@@ -16,20 +18,26 @@ npm run build
 npm run preview
 ```
 
-## Replacing placeholders
+## Replacing sample data
 
-All cafe copy, opening hours, contact links, WhatsApp number, menu items, and photo paths live in one file:
+All copy, opening hours, menu items, FAQs, sample reviews, WhatsApp number, and photo paths live in one file:
 
 - `src/data/cafe.js`
 
-Replace each bracketed placeholder (`[CAFE NAME]`, `[CITY]`, `[ADDRESS]`, `[PRICE]`, `[OPEN] – [CLOSE]`, etc.) and set:
+Before launch:
 
-1. `timeZone` (e.g. `'Asia/Kolkata'`, `'Europe/London'`) and 24-hour `open` / `close` times in `hours` to enable live open/closed status and strict booking-time validation.
-2. `whatsappNumber` (digits only with country code) so submitting the booking form opens WhatsApp with the guest's details pre-filled.
-3. `googleMapsUrl`, `phoneHref`, and `instagramUrl` for live links in the Visit us section.
-4. `reviews` (optional, up to 3 real quotes) — the Reviews section stays hidden until real quotes are added.
-5. Update `<title>` and `<meta name="description">` in `index.html` with the real cafe name and city.
+1. Replace `name`, `city`, `timeZone`, `address`, `currency`, `hours`, `menuTabs`, `story`, `craft`, `gatherings`, `faqs`, and `reviews` (set `reviews: []` to hide the Guest notes section until real verified reviews exist).
+2. Add your real `whatsappNumber` (digits with country code), `phoneHref`, `googleMapsUrl`, and `instagramUrl` so booking submits and contact links open live destinations.
+3. Set `isSampleData: false` to hide the sample-data notes in Guest notes and the footer.
+4. Update `<title>` and `<meta name="description">` in `index.html`.
+5. Swap any images in `public/images/` while keeping the same filenames or updating paths in `src/data/cafe.js`.
 
-## Photos
+## UI/UX & Accessibility highlights
 
-Original generated editorial images live in `public/images/`. Swap them out anytime while keeping the same filenames or updating paths in `src/data/cafe.js`.
+- Sliding Caramel pill segmented control with roving `tabIndex` arrow-key navigation (`Morning`, `Afternoon`, `Evening`) synced with the **Daily rhythm** section.
+- Accessible **Pause / Play** control on the highlights ticker (also pauses on hover, focus, and `prefers-reduced-motion`).
+- Full keyboard focus trap (`Tab` / `Shift+Tab` / `ArrowLeft` / `ArrowRight` / `Escape`) inside the gallery lightbox with focus restoration.
+- Multi-error validation summary (`role="alert"`) with clickable links to each invalid field plus inline field errors and opening-hours checks.
+- Dynamic sequential section numbering whether `Guest notes` is shown or hidden.
+- Scroll padding and margins tuned so keyboard focus is never obscured by the sticky header or mobile bottom action bar.
+- Hover zooms and row shifts scoped to `@media (hover: hover) and (pointer: fine)`.

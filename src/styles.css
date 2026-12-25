@@ -62,6 +62,23 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: calc(var(--action-bar-height) + var(--space-3) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+:is(button, a, input, select, textarea) {
+  touch-action: manipulation;
+}
+
+.field-input,
+.error-summary,
+.faq-trigger {
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+  scroll-margin-bottom: calc(var(--action-bar-height) + var(--space-3));
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -362,7 +379,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: rgba(10, 21, 20, 0.94);
+  background-color: rgba(10, 21, 20, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--night-border);
@@ -373,7 +390,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(10, 21, 20, 0.92);
+  background-color: rgba(10, 21, 20, 0.97);
   border-bottom-color: rgba(255, 255, 255, 0.18);
   box-shadow: var(--shadow-header);
 }
@@ -732,20 +749,255 @@ button {
   gap: var(--space-2) var(--space-3);
 }
 
-/* Modern pill segmented control */
-.tablist {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
+/* Scroll progress indicator inside sticky header */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scroll-progress-bar {
+  height: 100%;
   width: 100%;
-  gap: 0;
+  transform-origin: left center;
+  background-color: var(--caramel);
+  transition: transform 80ms linear;
+}
+
+/* Tactile plaster texture overlay on dark surfaces */
+.grain-surface {
+  position: relative;
+}
+
+.grain-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.grain-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Diagonal warm sheen sweep on primary Caramel buttons */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 520ms var(--ease);
+  pointer-events: none;
+}
+
+.btn-sheen:hover::after {
+  left: 140%;
+}
+
+/* Subtle live pulse ring strictly for real-time open status dot */
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(202, 142, 70, 0.52);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(202, 142, 70, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(202, 142, 70, 0);
+  }
+}
+
+.status-dot.is-live {
+  animation: livePulse 2.4s ease-out infinite;
+}
+
+/* Scroll-linked editorial reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms var(--ease),
+    transform 620ms var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle image hover zoom for editorial frames (hover-capable pointers only) */
+.image-zoom-frame img {
+  transition: transform 620ms var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .image-zoom-frame:hover img {
+    transform: scale(1.035);
+  }
+}
+
+/* Editorial ticker / marquee strip with accessible pause control */
+.marquee-strip {
+  border-top: 1px solid var(--night-border);
+  border-bottom: 1px solid var(--night-border);
+  background-color: var(--night-surface);
+}
+
+.marquee-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-1) var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .marquee-inner {
+    padding-inline: var(--space-4);
+  }
+}
+
+.marquee-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4%, #000 94%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  padding-block: var(--space-1);
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-strip:hover .marquee-track,
+.marquee-strip:focus-within .marquee-track,
+.marquee-strip.is-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-pause-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  min-width: 44px;
+  padding-inline: var(--space-2);
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--night-border-strong);
+  background-color: var(--night-green);
+  color: var(--white);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  transition:
+    background-color var(--duration-fast) var(--ease),
+    border-color var(--duration-fast) var(--ease);
+}
+
+.marquee-pause-btn:hover {
+  background-color: var(--night-surface-strong);
+  border-color: rgba(255, 255, 255, 0.48);
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-right: var(--space-3);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--light-grey);
+  white-space: nowrap;
+}
+
+.marquee-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--caramel);
+  flex-shrink: 0;
+}
+
+/* Hero parallax image transition */
+.hero-parallax-img {
+  will-change: transform;
+  transition: transform 140ms linear;
+}
+
+/* Modern pill segmented control with sliding Caramel capsule */
+.tablist-shell {
+  width: 100%;
   padding: 8px;
   border-radius: var(--radius-pill);
   background-color: var(--paper-surface);
   border: 1px solid var(--paper-border);
 }
 
+.tablist {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  width: 100%;
+  gap: 0;
+}
+
+.tab-slider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% / 3);
+  border-radius: var(--radius-pill);
+  background-color: var(--caramel);
+  transition: transform 320ms var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .tab-btn {
+  position: relative;
+  z-index: 1;
   min-height: 44px;
   padding: 10px var(--space-1);
   border-radius: var(--radius-pill);
@@ -758,36 +1010,36 @@ button {
   white-space: nowrap;
   text-align: center;
   transition:
-    background-color var(--duration-fast) var(--ease),
     color var(--duration-fast) var(--ease),
     transform var(--duration-fast) var(--ease);
 }
 
+.tab-btn:hover:not([aria-selected='true']) {
+  color: var(--grey);
+}
+
+.tab-btn:active {
+  transform: scale(0.97);
+}
+
+.tab-btn[aria-selected='true'] {
+  color: var(--night-green);
+}
+
 @media (min-width: 768px) {
-  .tablist {
-    display: inline-grid;
+  .tablist-shell {
     width: auto;
-    gap: var(--space-1);
-    padding: 8px;
+  }
+
+  .tablist {
+    width: auto;
+    min-width: 348px;
   }
 
   .tab-btn {
     padding: 10px var(--space-3);
     font-size: 15px;
   }
-}
-
-.tab-btn:hover {
-  background-color: rgba(20, 20, 20, 0.06);
-}
-
-.tab-btn:active {
-  transform: scale(0.98);
-}
-
-.tab-btn[aria-selected='true'] {
-  background-color: var(--caramel);
-  color: var(--night-green);
 }
 
 .menu-meta {
@@ -806,14 +1058,31 @@ button {
 @keyframes tabFadeIn {
   from {
     opacity: 0;
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
+    transform: translateY(0);
   }
 }
 
 .menu-panel-fade {
-  animation: tabFadeIn var(--duration-tab) var(--ease) both;
+  animation: tabFadeIn 280ms var(--ease) both;
+}
+
+@keyframes photoSettle {
+  from {
+    opacity: 0.4;
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.menu-photo-animated img {
+  animation: photoSettle 420ms var(--ease) both;
 }
 
 .menu-list {
@@ -830,12 +1099,21 @@ button {
   border-bottom: 1px solid var(--paper-border);
   transition:
     background-color var(--duration-fast) var(--ease),
-    border-color var(--duration-fast) var(--ease);
+    border-color var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
 }
 
-.menu-row:hover {
-  background-color: var(--paper-surface);
-  border-bottom-color: var(--paper-border-strong);
+@media (hover: hover) and (pointer: fine) {
+  .menu-row:hover {
+    background-color: var(--paper-surface);
+    border-bottom-color: var(--paper-border-strong);
+    transform: translateX(4px);
+  }
+
+  .menu-row:hover .menu-row-arrow {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
 }
 
 .menu-row-num {
@@ -854,11 +1132,24 @@ button {
 }
 
 .menu-item-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   font-family: var(--font-heading);
   font-size: 18px;
   line-height: 24px;
   font-weight: 600;
   color: var(--ink);
+}
+
+.menu-row-arrow {
+  opacity: 0;
+  transform: translateX(-4px);
+  color: var(--ink);
+  transition:
+    opacity var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+  flex-shrink: 0;
 }
 
 .menu-item-desc {
@@ -1049,8 +1340,10 @@ button {
   transition: transform 360ms var(--ease);
 }
 
-.gallery-item-btn:hover img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .gallery-item-btn:hover img {
+    transform: scale(1.035);
+  }
 }
 
 .gallery-item-large {
@@ -1154,12 +1447,27 @@ button {
   min-height: 0;
 }
 
+@keyframes lightboxEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 .lightbox-image {
   max-height: 70vh;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   border-radius: var(--radius-media);
+}
+
+.lightbox-image-enter {
+  animation: lightboxEnter 240ms var(--ease) both;
 }
 
 .lightbox-footer {
@@ -1212,7 +1520,18 @@ button {
 /* 6. Reviews (rendered only when real reviews exist)                         */
 /* -------------------------------------------------------------------------- */
 .reviews-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
   margin-bottom: var(--space-4);
+}
+
+.reviews-sample-note {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--grey);
 }
 
 .reviews-grid {
@@ -1329,6 +1648,55 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+}
+
+/* Accessible multi-error validation summary */
+.error-summary {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-media);
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  border-left: 4px solid var(--error-red);
+  background-color: #fff1f2;
+  color: var(--ink);
+}
+
+.error-summary-title {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: var(--space-1);
+}
+
+.error-summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.error-summary-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--error-red);
+}
+
+.error-summary-link span {
+  font-weight: 500;
+  margin-right: 4px;
+}
+
+.error-summary-link:hover {
+  color: var(--error-red);
 }
 
 .form-row-two {
@@ -1680,13 +2048,65 @@ button {
   border-top: 1px solid var(--night-border);
 }
 
+@keyframes confirmEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.confirm-enter {
+  animation: confirmEnter 320ms var(--ease) both;
+}
+
+.confirm-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
+  background-color: var(--caramel);
+  color: var(--night-green);
+}
+
 .rhythm-item {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   padding-top: var(--space-3);
   padding-bottom: var(--space-3);
   border-bottom: 1px solid var(--night-border);
+}
+
+/* Subtle cursor-tracking warm sheen on dark rhythm columns */
+.spotlight-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(202, 142, 70, 0.1),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  pointer-events: none;
+}
+
+.spotlight-card:hover::after {
+  opacity: 1;
+}
+
+.spotlight-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .rhythm-item-top {
@@ -2012,15 +2432,41 @@ button {
     border-color var(--duration-fast) var(--ease);
 }
 
+.faq-icon-svg {
+  transition: transform 260ms var(--ease);
+}
+
 .faq-trigger[aria-expanded='true'] .faq-icon {
   background-color: var(--ink);
   border-color: var(--ink);
   color: var(--paper);
 }
 
-.faq-answer-panel {
-  padding-bottom: var(--space-3);
+.faq-trigger[aria-expanded='true'] .faq-icon-svg {
+  transform: rotate(45deg);
+}
+
+.faq-answer-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease),
+    opacity 240ms var(--ease);
+}
+
+.faq-answer-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-answer-inner {
+  overflow: hidden;
   padding-right: var(--space-5);
+}
+
+.faq-answer-collapse.is-open .faq-answer {
+  padding-bottom: var(--space-3);
 }
 
 .faq-answer {
@@ -2098,8 +2544,22 @@ button {
 
   .hero-animate,
   .hero-animate-delay,
-  .menu-panel-fade {
+  .menu-panel-fade,
+  .menu-photo-animated img,
+  .lightbox-image-enter,
+  .confirm-enter,
+  .marquee-track,
+  .status-dot.is-live {
     animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-parallax-img {
+    transform: none !important;
   }
 
   *,

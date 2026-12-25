@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { useScrollProgress } from '../hooks/useReveal.js';
 
 const NAV_ITEMS = [
   { label: 'Menu', href: '#menu' },
@@ -10,6 +11,8 @@ const NAV_ITEMS = [
 export default function Header({ cafeName }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const progress = useScrollProgress();
+  const headerRef = useRef(null);
   const toggleRef = useRef(null);
 
   useEffect(() => {
@@ -21,20 +24,39 @@ export default function Header({ cafeName }) {
 
   useEffect(() => {
     if (!menuOpen) return undefined;
+
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         toggleRef.current?.focus();
       }
     };
+
+    const onPointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    window.addEventListener('pointerdown', onPointerDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('pointerdown', onPointerDown);
+    };
   }, [menuOpen]);
 
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header surface-dark${scrolled ? ' is-scrolled' : ''}`}>
+    <header
+      ref={headerRef}
+      className={`site-header surface-dark${scrolled ? ' is-scrolled' : ''}`}
+    >
       <div className="container header-inner">
         <a href="#top" className="brand-link" onClick={closeMenu}>
           <span className="brand-dot" aria-hidden="true" />
@@ -51,7 +73,7 @@ export default function Header({ cafeName }) {
               </li>
             ))}
           </ul>
-          <a href="#book" className="btn btn-primary">
+          <a href="#book" className="btn btn-primary btn-sheen">
             <span>Book a table</span>
           </a>
         </nav>
@@ -91,12 +113,23 @@ export default function Header({ cafeName }) {
                 </li>
               ))}
             </ul>
-            <a href="#book" className="btn btn-primary btn-full mobile-menu-cta" onClick={closeMenu}>
+            <a
+              href="#book"
+              className="btn btn-primary btn-sheen btn-full mobile-menu-cta"
+              onClick={closeMenu}
+            >
               Book a table
             </a>
           </div>
         </nav>
       )}
+
+      <div className="scroll-progress-track" aria-hidden="true">
+        <div
+          className="scroll-progress-bar"
+          style={{ transform: `scaleX(${progress})` }}
+        />
+      </div>
     </header>
   );
 }

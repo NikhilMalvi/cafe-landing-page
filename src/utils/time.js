@@ -80,7 +80,23 @@ export function formatClockNow(timeZone) {
   const { hour, minute } = getCafeNow(timeZone);
   const period = hour >= 12 ? 'pm' : 'am';
   const h12 = hour % 12 === 0 ? 12 : hour % 12;
-  return `${h12}:${String(minute).padStart(2, '0')} ${period}`;
+  let zoneSuffix = '';
+  if (timeZone) {
+    try {
+      const tzPart = new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        timeZoneName: 'short',
+      })
+        .formatToParts(new Date())
+        .find((part) => part.type === 'timeZoneName');
+      if (tzPart?.value) {
+        zoneSuffix = ` ${tzPart.value}`;
+      }
+    } catch {
+      zoneSuffix = '';
+    }
+  }
+  return `${h12}:${String(minute).padStart(2, '0')} ${period}${zoneSuffix}`;
 }
 
 export function getDefaultMenuTab(timeZone) {

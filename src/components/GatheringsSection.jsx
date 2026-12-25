@@ -1,14 +1,20 @@
 import { ArrowUpRight } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 
 export default function GatheringsSection({ gatherings }) {
+  const [ref, visible] = useReveal(0.14);
+
   return (
     <section
       id="gatherings"
-      className="surface-dark section"
+      className="surface-dark section grain-surface"
       aria-labelledby="gatherings-heading"
     >
-      <div className="container gatherings-grid">
-        <div className="photo-frame gatherings-photo">
+      <div
+        ref={ref}
+        className={`container gatherings-grid reveal${visible ? ' is-visible' : ''}`}
+      >
+        <div className="photo-frame gatherings-photo image-zoom-frame">
           <img
             src={gatherings.image.src}
             alt={gatherings.image.alt}
@@ -43,7 +49,7 @@ export default function GatheringsSection({ gatherings }) {
           </dl>
 
           <div className="gatherings-actions">
-            <a href="#book" className="btn btn-primary">
+            <a href="#book" className="btn btn-primary btn-sheen">
               <span>Request a group table</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>

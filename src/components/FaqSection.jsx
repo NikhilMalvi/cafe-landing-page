@@ -1,8 +1,10 @@
 import { useState } from 'react';
-import { Minus, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 
 export default function FaqSection({ faqs }) {
   const [openId, setOpenId] = useState(faqs[0]?.id ?? null);
+  const [ref, visible] = useReveal(0.08);
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -14,7 +16,10 @@ export default function FaqSection({ faqs }) {
       className="surface-light section"
       aria-labelledby="faq-heading"
     >
-      <div className="container faq-layout">
+      <div
+        ref={ref}
+        className={`container faq-layout reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="faq-header">
           <p className="section-index-row tabular">
             <span>07</span>
@@ -47,24 +52,22 @@ export default function FaqSection({ faqs }) {
                 >
                   <span className="faq-question">{item.question}</span>
                   <span className="faq-icon" aria-hidden="true">
-                    {isOpen ? (
-                      <Minus size={18} strokeWidth={1.5} />
-                    ) : (
-                      <Plus size={18} strokeWidth={1.5} />
-                    )}
+                    <Plus size={18} strokeWidth={1.5} className="faq-icon-svg" />
                   </span>
                 </button>
 
-                {isOpen && (
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={triggerId}
-                    className="faq-answer-panel"
-                  >
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={triggerId}
+                  className={`faq-answer-collapse${isOpen ? ' is-open' : ''}`}
+                  aria-hidden={!isOpen}
+                  inert={!isOpen || undefined}
+                >
+                  <div className="faq-answer-inner">
                     <p className="faq-answer">{item.answer}</p>
                   </div>
-                )}
+                </div>
               </li>
             );
           })}

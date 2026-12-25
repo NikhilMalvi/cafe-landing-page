@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Instagram, Phone } from 'lucide-react';
 import { formatTime12h, getCafeNow } from '../utils/time.js';
+import { useReveal } from '../hooks/useReveal.js';
 
 function formatHoursRow(entry) {
   if (entry.closed) return 'Closed';
@@ -10,24 +11,28 @@ function formatHoursRow(entry) {
   return entry.display;
 }
 
-export default function VisitFooter({ cafe }) {
+export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = true }) {
   const { dayIndex: todayIndex } = getCafeNow(cafe.timeZone);
   const [notice, setNotice] = useState(null);
+  const [ref, visible] = useReveal(0.08);
 
   const showNotice = (label) => {
-    setNotice(`${label} is not set yet. Update src/data/cafe.js with the real link.`);
+    setNotice(`Sample mode: update ${label} in src/data/cafe.js before going live.`);
   };
 
   return (
     <footer
       id="visit"
-      className="surface-dark section section-divider-dark site-footer"
+      className="surface-dark section section-divider-dark site-footer grain-surface"
       aria-labelledby="visit-heading"
     >
-      <div className="container">
+      <div
+        ref={ref}
+        className={`container reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="visit-header">
           <p className="section-index-row tabular">
-            <span>09</span>
+            <span>{sectionNumber}</span>
             <span className="section-index-rule" aria-hidden="true" />
             <span>Location and hours</span>
           </p>
@@ -58,9 +63,9 @@ export default function VisitFooter({ cafe }) {
                 );
               })}
             </ul>
-            {!cafe.timeZone && (
-              <p className="placeholder-notice">Time zone: {cafe.timeZoneLabel}</p>
-            )}
+            <p className="placeholder-notice">
+              Time zone: {cafe.timeZoneLabel}
+            </p>
           </div>
 
           <div className="visit-details">
@@ -73,7 +78,7 @@ export default function VisitFooter({ cafe }) {
                     href={cafe.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-sheen"
                   >
                     <span>Get directions</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -81,7 +86,7 @@ export default function VisitFooter({ cafe }) {
                 ) : (
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-primary btn-sheen"
                     onClick={() => showNotice('Google Maps link')}
                   >
                     <span>Get directions</span>
@@ -102,7 +107,7 @@ export default function VisitFooter({ cafe }) {
                 <button
                   type="button"
                   className="detail-link detail-link-btn tabular"
-                  onClick={() => showNotice('Phone number')}
+                  onClick={() => showNotice('phone number')}
                 >
                   <Phone size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>{cafe.phoneDisplay}</span>
@@ -126,7 +131,7 @@ export default function VisitFooter({ cafe }) {
                 <button
                   type="button"
                   className="detail-link detail-link-btn"
-                  onClick={() => showNotice('Instagram link')}
+                  onClick={() => showNotice('Instagram URL')}
                 >
                   <Instagram size={16} strokeWidth={1.5} aria-hidden="true" />
                   <span>{cafe.instagramHandle}</span>
@@ -154,6 +159,7 @@ export default function VisitFooter({ cafe }) {
           <a href="#gallery" className="footer-nav-link">Gallery</a>
           <a href="#gatherings" className="footer-nav-link">Group tables</a>
           <a href="#faq" className="footer-nav-link">Good to know</a>
+          {hasReviews && <a href="#reviews" className="footer-nav-link">Guest notes</a>}
           <a href="#book" className="footer-nav-link">Book a table</a>
         </nav>
 
@@ -161,7 +167,11 @@ export default function VisitFooter({ cafe }) {
           <span>
             {cafe.name} · {cafe.city}
           </span>
-          <span>Placeholders are ready to be replaced in src/data/cafe.js</span>
+          <span>
+            {cafe.isSampleData
+              ? 'Sample preview data — customize in src/data/cafe.js'
+              : `${cafe.name}`}
+          </span>
         </div>
       </div>
     </footer>

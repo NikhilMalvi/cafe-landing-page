@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 
 export default function GallerySection({ photos }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const triggerRefs = useRef([]);
+  const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
+  const [ref, visible] = useReveal(0.08);
 
   const closeLightbox = () => {
     const prevIdx = selectedIndex;
@@ -17,7 +20,9 @@ export default function GallerySection({ photos }) {
   };
 
   const showPrev = () => {
-    setSelectedIndex((prev) => (prev === null ? null : (prev - 1 + photos.length) % photos.length));
+    setSelectedIndex((prev) =>
+      prev === null ? null : (prev - 1 + photos.length) % photos.length
+    );
   };
 
   const showNext = () => {
@@ -30,11 +35,30 @@ export default function GallerySection({ photos }) {
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
+        event.preventDefault();
         closeLightbox();
       } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
         showPrev();
       } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
         showNext();
+      } else if (event.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll(
+            'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -56,7 +80,10 @@ export default function GallerySection({ photos }) {
       className="surface-light section section-divider-light"
       aria-labelledby="gallery-heading"
     >
-      <div className="container">
+      <div
+        ref={ref}
+        className={`container reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="gallery-header">
           <div>
             <p className="section-index-row tabular">
@@ -102,10 +129,11 @@ export default function GallerySection({ photos }) {
 
       {activePhoto && (
         <div
+          ref={dialogRef}
           className="lightbox-backdrop surface-dark"
           role="dialog"
           aria-modal="true"
-          aria-label="Gallery photo preview"
+          aria-labelledby="lightbox-caption-text"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeLightbox();
@@ -113,7 +141,7 @@ export default function GallerySection({ photos }) {
           }}
         >
           <div className="lightbox-topbar">
-            <span className="lightbox-count tabular">
+            <span className="lightbox-count tabular" aria-live="polite">
               {String(selectedIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
             </span>
             <button
@@ -130,16 +158,19 @@ export default function GallerySection({ photos }) {
 
           <div className="lightbox-stage">
             <img
+              key={activePhoto.id}
               src={activePhoto.src}
               alt={activePhoto.alt}
               width={activePhoto.width}
               height={activePhoto.height}
-              className="lightbox-image"
+              className="lightbox-image lightbox-image-enter"
             />
           </div>
 
           <div className="lightbox-footer">
-            <p className="lightbox-caption">{activePhoto.alt}</p>
+            <p id="lightbox-caption-text" className="lightbox-caption">
+              {activePhoto.alt}
+            </p>
             <div className="lightbox-nav">
               <button
                 type="button"

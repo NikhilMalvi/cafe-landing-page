@@ -1,19 +1,33 @@
 import { ArrowRight } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 
 export default function DailyRhythmSection({ phases, onSelectMenuTab }) {
+  const [sectionRef, visible] = useReveal(0.14);
+
   const handleSelect = (tabId) => {
     onSelectMenuTab(tabId);
     const menuEl = document.getElementById('menu');
     menuEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const handlePointerMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    event.currentTarget.style.setProperty('--spot-x', `${x}px`);
+    event.currentTarget.style.setProperty('--spot-y', `${y}px`);
+  };
+
   return (
     <section
       id="rhythm"
-      className="surface-dark section"
+      className="surface-dark section grain-surface"
       aria-labelledby="rhythm-heading"
     >
-      <div className="container">
+      <div
+        ref={sectionRef}
+        className={`container reveal${visible ? ' is-visible' : ''}`}
+      >
         <div className="rhythm-header">
           <div>
             <p className="section-index-row tabular">
@@ -31,8 +45,13 @@ export default function DailyRhythmSection({ phases, onSelectMenuTab }) {
         </div>
 
         <ol className="rhythm-grid">
-          {phases.map((phase) => (
-            <li key={phase.id} className="rhythm-item">
+          {phases.map((phase, idx) => (
+            <li
+              key={phase.id}
+              className="rhythm-item spotlight-card"
+              style={{ '--delay': `${idx * 70}ms` }}
+              onPointerMove={handlePointerMove}
+            >
               <div className="rhythm-item-top tabular">
                 <span className="rhythm-step">{phase.step}</span>
                 <span className="rhythm-window">{phase.window}</span>

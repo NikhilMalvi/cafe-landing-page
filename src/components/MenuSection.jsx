@@ -1,7 +1,10 @@
 import { useRef } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal.js';
 
 export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
   const tabRefs = useRef([]);
+  const [headerRef, headerVisible] = useReveal(0.12);
 
   const activeIndex = Math.max(
     0,
@@ -31,7 +34,10 @@ export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
   return (
     <section id="menu" className="surface-light section" aria-labelledby="menu-heading">
       <div className="container">
-        <div className="menu-header">
+        <div
+          ref={headerRef}
+          className={`menu-header reveal${headerVisible ? ' is-visible' : ''}`}
+        >
           <div className="menu-heading-wrap">
             <p className="section-index-row tabular">
               <span>01</span>
@@ -44,29 +50,36 @@ export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
           </div>
 
           <div className="menu-controls">
-            <div className="tablist" role="tablist" aria-label="Menu time of day">
-              {tabs.map((tab, index) => {
-                const selected = tab.id === activeTab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    ref={(el) => {
-                      tabRefs.current[index] = el;
-                    }}
-                    id={`tab-${tab.id}`}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    aria-controls={`panel-${tab.id}`}
-                    tabIndex={selected ? 0 : -1}
-                    className="tab-btn"
-                    onClick={() => onTabChange(tab.id)}
-                    onKeyDown={(event) => handleKeyDown(event, index)}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+            <div className="tablist-shell">
+              <div className="tablist" role="tablist" aria-label="Menu time of day">
+                <span
+                  className="tab-slider"
+                  aria-hidden="true"
+                  style={{ transform: `translateX(${activeIndex * 100}%)` }}
+                />
+                {tabs.map((tab, index) => {
+                  const selected = tab.id === activeTab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      ref={(el) => {
+                        tabRefs.current[index] = el;
+                      }}
+                      id={`tab-${tab.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      aria-controls={`panel-${tab.id}`}
+                      tabIndex={selected ? 0 : -1}
+                      className="tab-btn"
+                      onClick={() => onTabChange(tab.id)}
+                      onKeyDown={(event) => handleKeyDown(event, index)}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <p className="menu-meta tabular">
@@ -90,7 +103,15 @@ export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
                   {String(idx + 1).padStart(2, '0')}
                 </span>
                 <div className="menu-row-text">
-                  <span className="menu-item-name">{item.name}</span>
+                  <span className="menu-item-name">
+                    <span>{item.name}</span>
+                    <ArrowRight
+                      size={15}
+                      strokeWidth={1.5}
+                      className="menu-row-arrow"
+                      aria-hidden="true"
+                    />
+                  </span>
                   <span className="menu-item-desc">{item.description}</span>
                 </div>
                 <span className="menu-item-price tabular">{item.price}</span>
@@ -99,7 +120,7 @@ export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
           </ul>
 
           <figure className="menu-photo-column">
-            <div className="photo-frame menu-photo">
+            <div className="photo-frame menu-photo menu-photo-animated">
               <img
                 src={activeTab.image.src}
                 alt={activeTab.image.alt}
