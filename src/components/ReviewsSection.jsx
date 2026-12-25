@@ -1,8 +1,4 @@
-import { useReveal } from '../hooks/useReveal.js';
-
-export default function ReviewsSection({ reviews, isSample, sectionNumber = '08' }) {
-  const [ref, visible] = useReveal(0.08);
-
+export default function ReviewsSection({ reviews, isSample }) {
   if (!reviews || reviews.length === 0) {
     return null;
   }
@@ -15,24 +11,14 @@ export default function ReviewsSection({ reviews, isSample, sectionNumber = '08'
       className="surface-light section section-divider-light"
       aria-labelledby="reviews-heading"
     >
-      <div
-        ref={ref}
-        className={`container reveal${visible ? ' is-visible' : ''}`}
-      >
+      <div className="container">
         <div className="reviews-header">
-          <div>
-            <p className="section-index-row tabular">
-              <span>{sectionNumber}</span>
-              <span className="section-index-rule" aria-hidden="true" />
-              <span>From the tables</span>
-            </p>
-            <h2 id="reviews-heading" className="heading-section">
-              Guest notes
-            </h2>
-          </div>
+          <h2 id="reviews-heading" className="heading-section">
+            Guest notes
+          </h2>
           {isSample && (
             <p className="reviews-sample-note">
-              Sample preview quotes — replace in src/data/cafe.js
+              Sample quotes — replace before launch
             </p>
           )}
         </div>

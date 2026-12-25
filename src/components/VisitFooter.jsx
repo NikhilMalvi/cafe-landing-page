@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { ArrowUpRight, Instagram, Phone } from 'lucide-react';
 import { formatTime12h, getCafeNow } from '../utils/time.js';
-import { useReveal } from '../hooks/useReveal.js';
 
 function formatHoursRow(entry) {
   if (entry.closed) return 'Closed';
@@ -11,10 +10,9 @@ function formatHoursRow(entry) {
   return entry.display;
 }
 
-export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = true }) {
+export default function VisitFooter({ cafe, hasReviews = false }) {
   const { dayIndex: todayIndex } = getCafeNow(cafe.timeZone);
   const [notice, setNotice] = useState(null);
-  const [ref, visible] = useReveal(0.08);
 
   const showNotice = (label) => {
     setNotice(`Sample mode: update ${label} in src/data/cafe.js before going live.`);
@@ -23,19 +21,11 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
   return (
     <footer
       id="visit"
-      className="surface-dark section section-divider-dark site-footer grain-surface"
+      className="surface-dark section section-divider-dark site-footer"
       aria-labelledby="visit-heading"
     >
-      <div
-        ref={ref}
-        className={`container reveal${visible ? ' is-visible' : ''}`}
-      >
+      <div className="container">
         <div className="visit-header">
-          <p className="section-index-row tabular">
-            <span>{sectionNumber}</span>
-            <span className="section-index-rule" aria-hidden="true" />
-            <span>Location and hours</span>
-          </p>
           <h2 id="visit-heading" className="heading-section">
             Visit us
           </h2>
@@ -56,7 +46,7 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
                     <span className="hours-day">
                       {isToday && <span className="status-dot is-open" aria-hidden="true" />}
                       <span>{entry.day}</span>
-                      {isToday && <span className="tabular">(Today)</span>}
+                      {isToday && <span>(Today)</span>}
                     </span>
                     <span className="tabular">{formatHoursRow(entry)}</span>
                   </li>
@@ -78,7 +68,7 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
                     href={cafe.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary btn-sheen"
+                    className="btn btn-primary"
                   >
                     <span>Get directions</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -86,7 +76,7 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
                 ) : (
                   <button
                     type="button"
-                    className="btn btn-primary btn-sheen"
+                    className="btn btn-primary"
                     onClick={() => showNotice('Google Maps link')}
                   >
                     <span>Get directions</span>
@@ -147,15 +137,11 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
           </div>
         </div>
 
-        <p className="footer-wordmark" aria-hidden="true">
-          {cafe.name}
-        </p>
-
         <nav className="footer-quick-nav" aria-label="Page sections">
           <a href="#menu" className="footer-nav-link">Menu</a>
           <a href="#rhythm" className="footer-nav-link">Daily rhythm</a>
           <a href="#story" className="footer-nav-link">Our story</a>
-          <a href="#craft" className="footer-nav-link">Craft</a>
+          <a href="#craft" className="footer-nav-link">Sourcing</a>
           <a href="#gallery" className="footer-nav-link">Gallery</a>
           <a href="#gatherings" className="footer-nav-link">Group tables</a>
           <a href="#faq" className="footer-nav-link">Good to know</a>
@@ -168,9 +154,7 @@ export default function VisitFooter({ cafe, sectionNumber = '10', hasReviews = t
             {cafe.name} · {cafe.city}
           </span>
           <span>
-            {cafe.isSampleData
-              ? 'Sample preview data — customize in src/data/cafe.js'
-              : `${cafe.name}`}
+            {cafe.isSampleData ? 'Sample preview data — edit src/data/cafe.js' : cafe.name}
           </span>
         </div>
       </div>

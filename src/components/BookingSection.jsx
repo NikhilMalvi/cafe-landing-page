@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Check, MessageCircle } from 'lucide-react';
-import { useReveal } from '../hooks/useReveal.js';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   formatTime12h,
   getScheduleForDate,
@@ -18,10 +17,9 @@ const FIELD_LABELS = {
   guests: 'Number of guests',
 };
 
-export default function BookingSection({ cafe, sectionNumber = '09' }) {
+export default function BookingSection({ cafe }) {
   const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
   const hoursConfigured = useMemo(() => hasConfiguredHours(cafe.hours), [cafe.hours]);
-  const [ref, visible] = useReveal(0.08);
   const errorSummaryRef = useRef(null);
 
   const [values, setValues] = useState({
@@ -185,39 +183,29 @@ export default function BookingSection({ cafe, sectionNumber = '09' }) {
   };
 
   return (
-    <section id="book" className="surface-dark section grain-surface" aria-labelledby="book-heading">
-      <div
-        ref={ref}
-        className={`container booking-grid reveal${visible ? ' is-visible' : ''}`}
-      >
+    <section id="book" className="surface-dark section" aria-labelledby="book-heading">
+      <div className="container booking-grid">
         <div className="booking-intro">
-          <div>
-            <p className="section-index-row tabular">
-              <span>{sectionNumber}</span>
-              <span className="section-index-rule" aria-hidden="true" />
-              <span>Reservations</span>
-            </p>
-            <h2 id="book-heading" className="heading-section">
-              Book a table
-            </h2>
-          </div>
+          <h2 id="book-heading" className="heading-section">
+            Book a table
+          </h2>
 
           <p className="booking-lead">
-            Share your preferred date, time, and party size. We prepare a ready-to-send WhatsApp message directly for the cafe.
+            Choose a date, time, and party size. We prepare a WhatsApp message with your booking details ready to send.
           </p>
 
           <ol className="booking-steps">
             <li className="booking-step-row">
-              <span className="booking-step-num tabular">01</span>
-              <span>Choose a date and time within opening hours</span>
+              <span className="booking-step-num tabular">1</span>
+              <span>Pick a date and time within opening hours</span>
             </li>
             <li className="booking-step-row">
-              <span className="booking-step-num tabular">02</span>
+              <span className="booking-step-num tabular">2</span>
               <span>Open WhatsApp with your details filled in</span>
             </li>
             <li className="booking-step-row">
-              <span className="booking-step-num tabular">03</span>
-              <span>Send the message — confirmed once the cafe replies</span>
+              <span className="booking-step-num tabular">3</span>
+              <span>Send the message. Confirmed once the cafe replies.</span>
             </li>
           </ol>
 
@@ -229,17 +217,14 @@ export default function BookingSection({ cafe, sectionNumber = '09' }) {
 
         <div className="booking-panel surface-white">
           {submittedData ? (
-            <div className="booking-confirm confirm-enter" role="status" aria-live="polite">
-              <span className="confirm-badge" aria-hidden="true">
-                <Check size={18} strokeWidth={2} />
-              </span>
+            <div className="booking-confirm" role="status" aria-live="polite">
               <h3 className="booking-confirm-title">
                 {submittedData.whatsappUrl ? 'Send your message in WhatsApp' : 'Booking message ready'}
               </h3>
               <p className="booking-confirm-text">
                 {submittedData.whatsappUrl
                   ? 'WhatsApp opened in a new tab with your details filled in. Press send there. Your table is confirmed only when the cafe replies.'
-                  : 'Sample mode: enter your real WhatsApp number in src/data/cafe.js to launch WhatsApp directly. Your table is confirmed only when the cafe replies.'}
+                  : 'Sample mode: enter your real WhatsApp number in src/data/cafe.js to open WhatsApp directly. Your table is confirmed only when the cafe replies.'}
               </p>
               <div className="booking-summary tabular">{submittedData.message}</div>
               <div className="booking-confirm-actions">
@@ -248,7 +233,7 @@ export default function BookingSection({ cafe, sectionNumber = '09' }) {
                     href={submittedData.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary btn-sheen"
+                    className="btn btn-primary"
                   >
                     <span>Open WhatsApp again</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -281,7 +266,7 @@ export default function BookingSection({ cafe, sectionNumber = '09' }) {
                   tabIndex={-1}
                 >
                   <p id="booking-error-summary-title" className="error-summary-title">
-                    Please fix {errorEntries.length} details before continuing:
+                    Please fix {errorEntries.length} fields before continuing
                   </p>
                   <ul className="error-summary-list">
                     {errorEntries.map(([fieldKey, message]) => (
@@ -442,7 +427,7 @@ export default function BookingSection({ cafe, sectionNumber = '09' }) {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary btn-sheen btn-full">
+              <button type="submit" className="btn btn-primary btn-full">
                 <span>Send booking on WhatsApp</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>

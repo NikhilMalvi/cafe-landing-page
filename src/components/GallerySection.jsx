@@ -1,13 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
-import { useReveal } from '../hooks/useReveal.js';
 
 export default function GallerySection({ photos }) {
   const [selectedIndex, setSelectedIndex] = useState(null);
   const triggerRefs = useRef([]);
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
-  const [ref, visible] = useReveal(0.08);
 
   const closeLightbox = () => {
     const prevIdx = selectedIndex;
@@ -80,22 +78,11 @@ export default function GallerySection({ photos }) {
       className="surface-light section section-divider-light"
       aria-labelledby="gallery-heading"
     >
-      <div
-        ref={ref}
-        className={`container reveal${visible ? ' is-visible' : ''}`}
-      >
+      <div className="container">
         <div className="gallery-header">
-          <div>
-            <p className="section-index-row tabular">
-              <span>05</span>
-              <span className="section-index-rule" aria-hidden="true" />
-              <span>Atmosphere</span>
-            </p>
-            <h2 id="gallery-heading" className="heading-section">
-              Inside the cafe
-            </h2>
-          </div>
-
+          <h2 id="gallery-heading" className="heading-section">
+            Inside the cafe
+          </h2>
           <p className="gallery-hint">Select any photo to view full size</p>
         </div>
 
@@ -119,9 +106,6 @@ export default function GallerySection({ photos }) {
                 loading="lazy"
                 decoding="async"
               />
-              <span className="gallery-item-badge tabular" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
             </button>
           ))}
         </div>
@@ -142,7 +126,7 @@ export default function GallerySection({ photos }) {
         >
           <div className="lightbox-topbar">
             <span className="lightbox-count tabular" aria-live="polite">
-              {String(selectedIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+              {selectedIndex + 1} / {photos.length}
             </span>
             <button
               ref={closeBtnRef}
@@ -163,7 +147,7 @@ export default function GallerySection({ photos }) {
               alt={activePhoto.alt}
               width={activePhoto.width}
               height={activePhoto.height}
-              className="lightbox-image lightbox-image-enter"
+              className="lightbox-image"
             />
           </div>
 

@@ -3,7 +3,6 @@ import { cafe } from './data/cafe.js';
 import { getDefaultMenuTab, getOpenStatus } from './utils/time.js';
 import Header from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
-import MarqueeStrip from './components/MarqueeStrip.jsx';
 import MenuSection from './components/MenuSection.jsx';
 import DailyRhythmSection from './components/DailyRhythmSection.jsx';
 import StorySection from './components/StorySection.jsx';
@@ -19,9 +18,6 @@ import PhoneActionBar from './components/PhoneActionBar.jsx';
 export default function App() {
   const [status, setStatus] = useState(() => getOpenStatus(cafe.hours, cafe.timeZone));
   const [activeMenuTab, setActiveMenuTab] = useState(() => getDefaultMenuTab(cafe.timeZone));
-  const hasReviews = Boolean(cafe.reviews && cafe.reviews.length > 0);
-  const bookingNumber = hasReviews ? '09' : '08';
-  const visitNumber = hasReviews ? '10' : '09';
 
   useEffect(() => {
     document.title = `${cafe.name} — ${cafe.city}`;
@@ -49,8 +45,6 @@ export default function App() {
           image={cafe.heroImage}
         />
 
-        <MarqueeStrip items={cafe.marqueeItems} />
-
         <MenuSection
           tabs={cafe.menuTabs}
           activeId={activeMenuTab}
@@ -73,16 +67,12 @@ export default function App() {
 
         <FaqSection faqs={cafe.faqs} />
 
-        <ReviewsSection
-          reviews={cafe.reviews}
-          isSample={cafe.isSampleData}
-          sectionNumber="08"
-        />
+        <ReviewsSection reviews={cafe.reviews} isSample={cafe.isSampleData} />
 
-        <BookingSection cafe={cafe} sectionNumber={bookingNumber} />
+        <BookingSection cafe={cafe} />
       </main>
 
-      <VisitFooter cafe={cafe} sectionNumber={visitNumber} hasReviews={hasReviews} />
+      <VisitFooter cafe={cafe} hasReviews={cafe.reviews.length > 0} />
 
       <PhoneActionBar />
     </>

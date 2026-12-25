@@ -1,20 +1,14 @@
 import { ArrowUpRight } from 'lucide-react';
-import { useReveal } from '../hooks/useReveal.js';
 
 export default function GatheringsSection({ gatherings }) {
-  const [ref, visible] = useReveal(0.14);
-
   return (
     <section
       id="gatherings"
-      className="surface-dark section grain-surface"
+      className="surface-dark section"
       aria-labelledby="gatherings-heading"
     >
-      <div
-        ref={ref}
-        className={`container gatherings-grid reveal${visible ? ' is-visible' : ''}`}
-      >
-        <div className="photo-frame gatherings-photo image-zoom-frame">
+      <div className="container gatherings-grid">
+        <div className="photo-frame gatherings-photo">
           <img
             src={gatherings.image.src}
             alt={gatherings.image.alt}
@@ -26,16 +20,9 @@ export default function GatheringsSection({ gatherings }) {
         </div>
 
         <div className="gatherings-copy">
-          <div>
-            <p className="section-index-row tabular">
-              <span>06</span>
-              <span className="section-index-rule" aria-hidden="true" />
-              <span>Private and group seating</span>
-            </p>
-            <h2 id="gatherings-heading" className="heading-section">
-              {gatherings.heading}
-            </h2>
-          </div>
+          <h2 id="gatherings-heading" className="heading-section">
+            {gatherings.heading}
+          </h2>
 
           <p className="gatherings-desc">{gatherings.description}</p>
 
@@ -49,7 +36,7 @@ export default function GatheringsSection({ gatherings }) {
           </dl>
 
           <div className="gatherings-actions">
-            <a href="#book" className="btn btn-primary btn-sheen">
+            <a href="#book" className="btn btn-primary">
               <span>Request a group table</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </a>

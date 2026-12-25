@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { useScrollProgress } from '../hooks/useReveal.js';
 
 const NAV_ITEMS = [
   { label: 'Menu', href: '#menu' },
@@ -11,7 +10,6 @@ const NAV_ITEMS = [
 export default function Header({ cafeName }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const progress = useScrollProgress();
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
 
@@ -59,8 +57,7 @@ export default function Header({ cafeName }) {
     >
       <div className="container header-inner">
         <a href="#top" className="brand-link" onClick={closeMenu}>
-          <span className="brand-dot" aria-hidden="true" />
-          <span>{cafeName}</span>
+          {cafeName}
         </a>
 
         <nav className="desktop-nav" aria-label="Primary">
@@ -73,8 +70,8 @@ export default function Header({ cafeName }) {
               </li>
             ))}
           </ul>
-          <a href="#book" className="btn btn-primary btn-sheen">
-            <span>Book a table</span>
+          <a href="#book" className="btn btn-primary">
+            Book a table
           </a>
         </nav>
 
@@ -115,7 +112,7 @@ export default function Header({ cafeName }) {
             </ul>
             <a
               href="#book"
-              className="btn btn-primary btn-sheen btn-full mobile-menu-cta"
+              className="btn btn-primary btn-full mobile-menu-cta"
               onClick={closeMenu}
             >
               Book a table
@@ -123,13 +120,6 @@ export default function Header({ cafeName }) {
           </div>
         </nav>
       )}
-
-      <div className="scroll-progress-track" aria-hidden="true">
-        <div
-          className="scroll-progress-bar"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-      </div>
     </header>
   );
 }

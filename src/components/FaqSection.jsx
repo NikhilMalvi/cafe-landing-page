@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
-import { useReveal } from '../hooks/useReveal.js';
 
 export default function FaqSection({ faqs }) {
   const [openId, setOpenId] = useState(faqs[0]?.id ?? null);
-  const [ref, visible] = useReveal(0.08);
 
   const toggleItem = (id) => {
     setOpenId((prev) => (prev === id ? null : id));
@@ -16,21 +14,13 @@ export default function FaqSection({ faqs }) {
       className="surface-light section"
       aria-labelledby="faq-heading"
     >
-      <div
-        ref={ref}
-        className={`container faq-layout reveal${visible ? ' is-visible' : ''}`}
-      >
+      <div className="container faq-layout">
         <div className="faq-header">
-          <p className="section-index-row tabular">
-            <span>07</span>
-            <span className="section-index-rule" aria-hidden="true" />
-            <span>Before you visit</span>
-          </p>
           <h2 id="faq-heading" className="heading-section">
             Good to know
           </h2>
           <p className="faq-intro">
-            Quick answers to common questions before you stop by or send a table request.
+            Answers to common questions before you stop by or send a table request.
           </p>
         </div>
 
