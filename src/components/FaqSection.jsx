@@ -20,7 +20,7 @@ export default function FaqSection({ faqs }) {
             Good to know
           </h2>
           <p className="faq-intro">
-            Answers to common questions before you stop by or send a table request.
+            Answers to common questions before you stop by or send a table request
           </p>
         </div>
 

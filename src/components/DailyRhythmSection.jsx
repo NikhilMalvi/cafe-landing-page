@@ -19,7 +19,7 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
             Three parts of the day
           </h2>
           <p className="rhythm-intro">
-            One room shifting from morning filter pours to midday lunches and warm dusk lamps.
+            Jump directly into morning, afternoon, or evening service
           </p>
         </div>
 

@@ -1,7 +1,7 @@
 /**
- * Central cafe configuration — populated with realistic sample data for preview.
- * Replace each field with your real cafe details, WhatsApp number, links, and
- * verified customer reviews before launching to production.
+ * Central cafe configuration — sample data for preview.
+ * Replace each field with real cafe details, WhatsApp number, links, and
+ * verified guest quotes before launch.
  */
 export const cafe = {
   isSampleData: true,
@@ -13,7 +13,7 @@ export const cafe = {
 
   headline: 'Linden House in Bengaluru',
   oneLineDescription:
-    'Small-batch filter coffee, fresh pastry, and quiet walnut tables all day.',
+    'Filter coffee, laminated pastry, and hot plates from morning until night',
 
   address: '18 12th Main Road, Indiranagar, Bengaluru 560038',
   googleMapsUrl: 'https://maps.google.com/?q=Indiranagar+Bengaluru',
@@ -41,7 +41,7 @@ export const cafe = {
 
   heroImage: {
     src: '/images/gallery-large.jpg',
-    alt: 'Linden House interior with walnut espresso counter, brushed brass pendant lamps, night-green lower walls, and tall sunlit windows',
+    alt: 'Linden House interior with walnut espresso counter, brass pendant lamps, dark green lower walls, and tall windows',
     width: 1280,
     height: 960,
   },
@@ -53,7 +53,7 @@ export const cafe = {
       windowLabel: 'Before 12 pm',
       image: {
         src: '/images/menu-morning.jpg',
-        alt: 'Glass pour-over coffee carafe, ceramic cup, and golden butter croissant in morning sunlight',
+        alt: 'Glass pour-over coffee carafe, ceramic cup, and butter croissant in morning light',
         width: 1280,
         height: 960,
       },
@@ -61,7 +61,7 @@ export const cafe = {
         {
           id: 'm1',
           name: 'Single-origin pour over',
-          description: 'Chikmagalur washed lot with orange peel and dark cocoa notes',
+          description: 'Chikmagalur washed lot, orange peel and dark cocoa',
           price: '₹240',
         },
         {
@@ -73,7 +73,7 @@ export const cafe = {
         {
           id: 'm3',
           name: 'Salted butter croissant',
-          description: 'Laminated pastry baked fresh before opening',
+          description: 'Laminated pastry baked before opening',
           price: '₹180',
         },
         {
@@ -85,7 +85,7 @@ export const cafe = {
         {
           id: 'm5',
           name: 'Soft eggs on sourdough',
-          description: 'Chive butter, flaky sea salt, and toasted country loaf',
+          description: 'Chive butter, flaky salt, toasted country loaf',
           price: '₹340',
         },
       ],
@@ -96,39 +96,39 @@ export const cafe = {
       windowLabel: '12 pm to 5 pm',
       image: {
         src: '/images/menu-afternoon.jpg',
-        alt: 'Layered iced latte in clear glass beside a seasonal sourdough tartine on a walnut cafe table',
+        alt: 'Iced latte in clear glass beside a sourdough tomato tartine on a walnut table',
         width: 1280,
         height: 960,
       },
       items: [
         {
           id: 'a1',
-          name: 'Layered iced latte',
+          name: 'Iced latte',
           description: 'Chilled espresso over whole or oat milk',
           price: '₹250',
         },
         {
           id: 'a2',
-          name: 'Heirloom tomato tartine',
-          description: 'Whipped ricotta, roasted cherry tomatoes, and basil oil',
+          name: 'Tomato tartine',
+          description: 'Whipped ricotta, roasted cherry tomatoes, basil oil',
           price: '₹390',
         },
         {
           id: 'a3',
           name: 'Cold brew tonic',
-          description: '16-hour slow steep with rosemary citrus tonic over ice',
+          description: '16-hour steep with citrus tonic over ice',
           price: '₹270',
         },
         {
           id: 'a4',
-          name: 'Mushroom and thyme toast',
-          description: 'Pan-roasted cremini, aged cheddar, and pickled shallot',
+          name: 'Mushroom toast',
+          description: 'Pan-roasted cremini, aged cheddar, pickled shallot',
           price: '₹410',
         },
         {
           id: 'a5',
-          name: 'Jasmine iced oolong',
-          description: 'Whole-leaf brew served tall with wildflower honey',
+          name: 'Iced jasmine oolong',
+          description: 'Whole-leaf tea with wildflower honey',
           price: '₹210',
         },
       ],
@@ -139,33 +139,33 @@ export const cafe = {
       windowLabel: 'After 5 pm',
       image: {
         src: '/images/menu-evening.jpg',
-        alt: 'Demitasse espresso and warm caramel-glazed tart lit softly by a brass lamp at dusk',
+        alt: 'Espresso cup and caramel tart slice lit by a brass table lamp',
         width: 1280,
         height: 960,
       },
       items: [
         {
           id: 'e1',
-          name: 'Demitasse espresso',
-          description: 'Short evening pull of our house dark-honey roast',
+          name: 'Double espresso',
+          description: 'Short pull of our house roast',
           price: '₹160',
         },
         {
           id: 'e2',
           name: 'Salted caramel tart',
-          description: 'Crisp shortcrust pastry with slow-cooked caramel and sea salt',
+          description: 'Shortcrust pastry, slow-cooked caramel, sea salt',
           price: '₹320',
         },
         {
           id: 'e3',
           name: 'Cascara fizz',
-          description: 'Coffee cherry infusion with sparkling mineral water',
+          description: 'Coffee cherry infusion with sparkling water',
           price: '₹260',
         },
         {
           id: 'e4',
           name: 'Spiced hot cacao',
-          description: 'Single-estate dark chocolate whisked with cinnamon bark',
+          description: 'Dark chocolate whisked with cinnamon bark',
           price: '₹290',
         },
       ],
@@ -177,34 +177,31 @@ export const cafe = {
       id: 'morning',
       title: 'Morning',
       window: 'Before 12 pm',
-      summary:
-        'Filter pours, warm pastry trays out of the oven, and sunlit window tables.',
+      summary: 'Pour-over coffee, croissants out of the oven, and eggs on sourdough',
       cta: 'Morning menu',
     },
     {
       id: 'afternoon',
       title: 'Afternoon',
       window: '12 pm to 5 pm',
-      summary:
-        'Cold coffee on walnut tables, open sourdough tartines, and quiet midday lunches.',
+      summary: 'Iced latte, cold brew tonic, and open sourdough tartines',
       cta: 'Afternoon menu',
     },
     {
       id: 'evening',
       title: 'Evening',
       window: 'After 5 pm',
-      summary:
-        'Warm brass lamps, short espresso pulls, salted caramel tart, and room to stay.',
+      summary: 'Short espresso, salted caramel tart, cascara fizz, and hot cacao',
       cta: 'Evening menu',
     },
   ],
 
   story: {
     heading: 'Our story',
-    text: 'Linden House opened on a quiet corner of Indiranagar with a simple aim: a room that works at eight in the morning and feels just as settled after dark. Coffee is dialed to order, pastry is baked each dawn, and nobody rushes you off a table.',
+    text: 'We opened Linden House on 12th Main to serve coffee and food through the whole day — espresso and pastry at opening, tartines in the afternoon, and dessert after five. Dough is proofed overnight, beans are roasted weekly, and tables stay unhurried.',
     image: {
       src: '/images/our-story.jpg',
-      alt: 'Barista hands pouring hot water from a matte black gooseneck kettle into a ceramic coffee dripper',
+      alt: 'Barista hands pouring hot water from a black gooseneck kettle into a ceramic coffee dripper',
       width: 960,
       height: 1280,
     },
@@ -212,11 +209,10 @@ export const cafe = {
 
   craft: {
     heading: 'Sourcing and kitchen',
-    intro:
-      'Straightforward ingredients bought close to home and prepared every morning before doors open.',
+    intro: 'Roasted weekly, baked each morning, and bought directly from local producers',
     image: {
       src: '/images/craft-beans.jpg',
-      alt: 'Freshly roasted whole coffee beans in a matte stoneware bowl with a brushed brass scoop on dark walnut',
+      alt: 'Roasted whole coffee beans in a stoneware bowl with a brass scoop on a walnut counter',
       width: 1280,
       height: 960,
     },
@@ -225,29 +221,25 @@ export const cafe = {
         id: 'beans',
         title: 'Coffee and beans',
         meta: 'Chikmagalur and Coorg',
-        description:
-          'Seasonal estate lots roasted weekly in small batches for espresso and hand pour.',
+        description: 'Estate lots roasted weekly in small batches for espresso and filter.',
       },
       {
         id: 'bakery',
         title: 'Bakehouse and kitchen',
         meta: 'Baked at 6 am',
-        description:
-          'Country sourdough loaves, butter croissants, and cardamom buns proofed overnight.',
+        description: 'Sourdough loaves, butter croissants, and cardamom buns proofed overnight.',
       },
       {
         id: 'milk-tea',
         title: 'Milk and tea',
         meta: 'Dairy, oat, loose leaf',
-        description:
-          'Local jersey milk, barista oat milk, whole-leaf oolong, and evening infusions.',
+        description: 'Local jersey milk, barista oat milk, whole-leaf oolong, and infusions.',
       },
       {
         id: 'room',
         title: 'The room',
         meta: '32 indoor seats',
-        description:
-          'Dark lime-plaster walls, solid walnut counters, and tall street-facing windows.',
+        description: 'Dark lime-plaster walls, walnut counters, and street-facing windows.',
       },
     ],
   },
@@ -256,7 +248,7 @@ export const cafe = {
     {
       id: 'g-large',
       src: '/images/hero.jpg',
-      alt: 'Signature flat white coffee in a matte stoneware cup on the dark walnut espresso bar',
+      alt: 'Flat white coffee in a matte stoneware cup on the dark walnut espresso bar',
       width: 960,
       height: 1280,
       featured: true,
@@ -265,28 +257,28 @@ export const cafe = {
     {
       id: 'g-1',
       src: '/images/gallery-window.jpg',
-      alt: 'Sunlit round walnut window table with two timber chairs beside tall dark-framed glass',
+      alt: 'Round walnut window table with two timber chairs beside tall dark-framed glass',
       width: 1280,
       height: 960,
     },
     {
       id: 'g-2',
       src: '/images/gallery-ceramics.jpg',
-      alt: 'Stacked matte off-white stoneware cups on floating walnut shelves against a night-green plaster wall',
+      alt: 'Stacked stoneware cups on walnut shelves against a dark green plaster wall',
       width: 1280,
       height: 960,
     },
     {
       id: 'g-3',
       src: '/images/gallery-pastry.jpg',
-      alt: 'Freshly baked golden croissants and cardamom buns arranged on a matte stoneware platter',
+      alt: 'Croissants and cardamom buns arranged on a stoneware platter',
       width: 1280,
       height: 960,
     },
     {
       id: 'g-4',
       src: '/images/gallery-booth.jpg',
-      alt: 'Late-afternoon walnut booth lit warmly by a small brushed brass table lamp',
+      alt: 'Walnut booth table lit by a small brushed brass lamp',
       width: 1280,
       height: 960,
     },
@@ -295,10 +287,10 @@ export const cafe = {
   gatherings: {
     heading: 'Group tables and small gatherings',
     description:
-      'Reserve the long walnut table for team mornings, birthday lunches, coffee cuppings, or a quiet evening dessert table.',
+      'Book the long walnut table for team mornings, birthday lunches, coffee cuppings, or dessert tables',
     image: {
       src: '/images/gatherings-table.jpg',
-      alt: 'Long walnut communal table set with six stoneware cups, linen napkins, and glowing brass lamps',
+      alt: 'Long walnut communal table set with six stoneware cups, linen napkins, and two brass lamps',
       width: 1280,
       height: 960,
     },
@@ -343,21 +335,21 @@ export const cafe = {
     },
   ],
 
-  // Sample guest quotes for preview — replace with real verified quotes before launch.
+  // Sample guest quotes for preview — replace with verified customer quotes before launch.
   reviews: [
     {
       quote:
-        'Good morning light, the best cardamom bun on 12th Main, and no rush to give up your table.',
+        'Stopped by for a pour-over before nine and took home two cardamom buns for the weekend.',
       author: 'Meera Nair',
     },
     {
       quote:
-        'Came in for a flat white at ten and stayed through lunch. The tomato tartine is a regular order now.',
+        'The tomato tartine and iced latte are our regular Friday lunch order now.',
       author: 'Rohan Kulkarni',
     },
     {
       quote:
-        'Warm lamps, quiet room, and a salted caramel tart worth crossing town for after six.',
+        'Had the salted caramel tart and an espresso after work. Calm room and quick service.',
       author: 'Ananya Rao',
     },
   ],

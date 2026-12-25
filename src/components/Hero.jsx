@@ -43,11 +43,11 @@ export default function Hero({ city, timeZone, headline, description, status, ho
           <div className="hero-canvas-scrim" aria-hidden="true" />
 
           <div className="hero-canvas-top hero-animate">
-            <p className="hero-status-pill tabular" role="status" aria-live="polite">
+            <p className="hero-top-status tabular" role="status" aria-live="polite">
               <span className={dotClass} aria-hidden="true" />
               <span>{status.label}</span>
             </p>
-            <p className="hero-clock-label tabular">
+            <p className="hero-top-clock tabular">
               {city} · {clock}
             </p>
           </div>
@@ -72,7 +72,7 @@ export default function Hero({ city, timeZone, headline, description, status, ho
               </div>
               <a href="#visit" className="hero-inline-meta tabular">
                 <span>Today {todayHoursLabel}</span>
-                <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
           </div>

@@ -62,7 +62,7 @@ export default function App() {
               tab.id === 'morning' ? '09:30' : tab.id === 'afternoon' ? '13:30' : '18:30';
             triggerBookingPreset({
               time: presetTime,
-              note: `Pre-filled for ${tab.label.toLowerCase()} service — adjust anytime.`,
+              note: `Pre-filled for ${tab.label.toLowerCase()} service — adjust anytime`,
             });
           }}
           currency={cafe.currency}
@@ -86,7 +86,7 @@ export default function App() {
             triggerBookingPreset({
               guests: '6',
               time: '18:00',
-              note: 'Pre-filled for a group table of 6 — adjust guests and time anytime.',
+              note: 'Pre-filled for a group table of 6 — adjust guests and time anytime',
             })
           }
         />

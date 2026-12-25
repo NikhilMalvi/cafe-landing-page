@@ -105,7 +105,7 @@ export default function Header({ cafeName }) {
                 <li key={item.href}>
                   <a href={item.href} className="mobile-menu-link" onClick={closeMenu}>
                     <span>{item.label}</span>
-                    <ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" />
+                    <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
                   </a>
                 </li>
               ))}

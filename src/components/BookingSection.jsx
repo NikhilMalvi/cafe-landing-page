@@ -248,7 +248,7 @@ export default function BookingSection({ cafe, preset }) {
             </li>
             <li className="booking-step-row">
               <span className="booking-step-num tabular">3</span>
-              <span>Send the message. Confirmed once the cafe replies.</span>
+              <span>Send the message, confirmed when the cafe replies</span>
             </li>
           </ol>
 

@@ -294,13 +294,13 @@ button {
 }
 
 .btn-hero-ghost {
-  background-color: rgba(10, 21, 20, 0.72);
+  background-color: var(--night-green);
   border-color: rgba(255, 255, 255, 0.36);
   color: var(--white);
 }
 
 .btn-hero-ghost:hover {
-  background-color: var(--night-green);
+  background-color: var(--night-surface);
   border-color: var(--white);
 }
 
@@ -546,27 +546,17 @@ button {
   gap: var(--space-2);
 }
 
-.hero-status-pill {
+.hero-top-status {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  min-height: 36px;
-  padding: 6px var(--space-2);
-  border-radius: var(--radius-pill);
-  background-color: rgba(10, 21, 20, 0.82);
   color: var(--white);
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 15px;
+  line-height: 22px;
   font-weight: 500;
 }
 
-.hero-clock-label {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  padding: 6px var(--space-2);
-  border-radius: var(--radius-pill);
-  background-color: rgba(10, 21, 20, 0.72);
+.hero-top-clock {
   color: var(--white);
   font-size: 14px;
   line-height: 20px;
@@ -1021,11 +1011,7 @@ button {
   .rhythm-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-4);
-    align-items: start;
-  }
-
-  .rhythm-item:nth-child(2) .rhythm-photo {
-    aspect-ratio: 4 / 5;
+    align-items: stretch;
   }
 }
 
@@ -1169,8 +1155,12 @@ button {
   }
 
   .craft-showcase {
-    aspect-ratio: 21 / 9;
+    aspect-ratio: 16 / 9;
     margin-bottom: var(--space-5);
+  }
+
+  .craft-showcase img {
+    object-position: center 62%;
   }
 
   .craft-ledger {
