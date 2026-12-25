@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   formatTime12h,
@@ -9,6 +9,7 @@ import {
 } from '../utils/time.js';
 
 const QUICK_GUEST_OPTIONS = ['1', '2', '3', '4', '5'];
+const SUGGESTED_TIMES = ['09:30', '11:30', '13:30', '16:30', '18:30', '20:00'];
 const FIELD_LABELS = {
   name: 'Name',
   phone: 'Phone number',
@@ -17,7 +18,7 @@ const FIELD_LABELS = {
   guests: 'Number of guests',
 };
 
-export default function BookingSection({ cafe }) {
+export default function BookingSection({ cafe, preset }) {
   const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
   const hoursConfigured = useMemo(() => hasConfiguredHours(cafe.hours), [cafe.hours]);
   const errorSummaryRef = useRef(null);
@@ -29,21 +30,51 @@ export default function BookingSection({ cafe }) {
     time: '',
     guests: '',
   });
+  const [presetNote, setPresetNote] = useState(null);
   const [errors, setErrors] = useState({});
   const [submittedData, setSubmittedData] = useState(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!preset) return;
+    setSubmittedData(null);
+    setValues((prev) => ({
+      ...prev,
+      time: preset.time ?? prev.time,
+      guests: preset.guests ?? prev.guests,
+    }));
+    setPresetNote(preset.note ?? null);
+    setErrors((prev) => ({
+      ...prev,
+      ...(preset.time ? { time: undefined } : {}),
+      ...(preset.guests ? { guests: undefined } : {}),
+    }));
+  }, [preset]);
 
   const selectedSchedule = useMemo(
     () => (values.date ? getScheduleForDate(cafe.hours, values.date) : null),
     [cafe.hours, values.date]
   );
 
+  const availableTimeSlots = useMemo(() => {
+    if (!hoursConfigured || !selectedSchedule) return SUGGESTED_TIMES;
+    if (selectedSchedule.closed || !selectedSchedule.open || !selectedSchedule.close) {
+      return [];
+    }
+    const openMins = parseTimeToMinutes(selectedSchedule.open);
+    const closeMins = parseTimeToMinutes(selectedSchedule.close);
+    return SUGGESTED_TIMES.filter((slot) => {
+      const m = parseTimeToMinutes(slot);
+      return m !== null && m >= openMins && m <= closeMins;
+    });
+  }, [hoursConfigured, selectedSchedule]);
+
   const timeHint = useMemo(() => {
     if (!hoursConfigured) {
       return 'Opening hours: [OPENING HOURS]';
     }
     if (!selectedSchedule) {
-      return 'Choose a date to see opening hours';
+      return 'Pick a slot or enter a custom time';
     }
     if (selectedSchedule.closed || !selectedSchedule.open || !selectedSchedule.close) {
       return `${selectedSchedule.day}: closed`;
@@ -56,6 +87,9 @@ export default function BookingSection({ cafe }) {
   const handleChange = (field) => (event) => {
     const nextValue = event.target.value;
     setValues((prev) => ({ ...prev, [field]: nextValue }));
+    if (field === 'time' || field === 'guests') {
+      setPresetNote(null);
+    }
     if (errors[field]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
     }
@@ -63,8 +97,17 @@ export default function BookingSection({ cafe }) {
 
   const selectQuickGuests = (count) => {
     setValues((prev) => ({ ...prev, guests: count }));
+    setPresetNote(null);
     if (errors.guests) {
       setErrors((prev) => ({ ...prev, guests: undefined }));
+    }
+  };
+
+  const selectQuickTime = (slot) => {
+    setValues((prev) => ({ ...prev, time: slot }));
+    setPresetNote(null);
+    if (errors.time) {
+      setErrors((prev) => ({ ...prev, time: undefined }));
     }
   };
 
@@ -257,6 +300,12 @@ export default function BookingSection({ cafe }) {
             </div>
           ) : (
             <form className="booking-form" onSubmit={handleSubmit} noValidate>
+              {presetNote && (
+                <p className="preset-note" role="status" aria-live="polite">
+                  {presetNote}
+                </p>
+              )}
+
               {errorEntries.length > 1 && (
                 <div
                   ref={errorSummaryRef}
@@ -284,52 +333,54 @@ export default function BookingSection({ cafe }) {
                 </div>
               )}
 
-              <div className="field">
-                <label htmlFor="booking-name" className="field-label">
-                  Name
-                </label>
-                <input
-                  id="booking-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Your full name"
-                  className="field-input"
-                  value={values.name}
-                  onChange={handleChange('name')}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'booking-name-error' : undefined}
-                  required
-                />
-                {errors.name && (
-                  <p id="booking-name-error" className="field-error" role="alert">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
+              <div className="form-row-two">
+                <div className="field">
+                  <label htmlFor="booking-name" className="field-label">
+                    Name
+                  </label>
+                  <input
+                    id="booking-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Your full name"
+                    className="field-input"
+                    value={values.name}
+                    onChange={handleChange('name')}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'booking-name-error' : undefined}
+                    required
+                  />
+                  {errors.name && (
+                    <p id="booking-name-error" className="field-error" role="alert">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
 
-              <div className="field">
-                <label htmlFor="booking-phone" className="field-label">
-                  Phone number
-                </label>
-                <input
-                  id="booking-phone"
-                  name="phone"
-                  type="tel"
-                  autoComplete="tel"
-                  placeholder="With country code"
-                  className="field-input tabular"
-                  value={values.phone}
-                  onChange={handleChange('phone')}
-                  aria-invalid={Boolean(errors.phone)}
-                  aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
-                  required
-                />
-                {errors.phone && (
-                  <p id="booking-phone-error" className="field-error" role="alert">
-                    {errors.phone}
-                  </p>
-                )}
+                <div className="field">
+                  <label htmlFor="booking-phone" className="field-label">
+                    Phone number
+                  </label>
+                  <input
+                    id="booking-phone"
+                    name="phone"
+                    type="tel"
+                    autoComplete="tel"
+                    placeholder="With country code"
+                    className="field-input tabular"
+                    value={values.phone}
+                    onChange={handleChange('phone')}
+                    aria-invalid={Boolean(errors.phone)}
+                    aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
+                    required
+                  />
+                  {errors.phone && (
+                    <p id="booking-phone-error" className="field-error" role="alert">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
               </div>
 
               <div className="form-row-two">
@@ -387,16 +438,35 @@ export default function BookingSection({ cafe }) {
                 </div>
               </div>
 
+              {availableTimeSlots.length > 0 && (
+                <div className="field">
+                  <span className="field-label">Quick time</span>
+                  <div className="choice-pills" role="group" aria-label="Quick time selection">
+                    {availableTimeSlots.map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        className="choice-pill-btn tabular"
+                        aria-pressed={values.time === slot}
+                        onClick={() => selectQuickTime(slot)}
+                      >
+                        {formatTime12h(slot)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               <div className="field">
                 <label htmlFor="booking-guests" className="field-label">
                   Number of guests
                 </label>
-                <div className="guest-pills" role="group" aria-label="Quick guest selection">
+                <div className="choice-pills" role="group" aria-label="Quick guest selection">
                   {QUICK_GUEST_OPTIONS.map((count) => (
                     <button
                       key={count}
                       type="button"
-                      className="guest-pill-btn tabular"
+                      className="choice-pill-btn choice-pill-compact tabular"
                       aria-pressed={values.guests === count}
                       onClick={() => selectQuickGuests(count)}
                     >

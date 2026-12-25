@@ -46,7 +46,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
                     <span className="hours-day">
                       {isToday && <span className="status-dot is-open" aria-hidden="true" />}
                       <span>{entry.day}</span>
-                      {isToday && <span>(Today)</span>}
+                      {isToday && <span className="today-pill">Today</span>}
                     </span>
                     <span className="tabular">{formatHoursRow(entry)}</span>
                   </li>

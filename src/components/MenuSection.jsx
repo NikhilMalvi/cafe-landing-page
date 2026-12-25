@@ -1,6 +1,7 @@
 import { useRef } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
-export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
+export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab, currency }) {
   const tabRefs = useRef([]);
 
   const activeIndex = Math.max(
@@ -106,9 +107,19 @@ export default function MenuSection({ tabs, activeId, onTabChange, currency }) {
                 decoding="async"
               />
             </div>
-            <figcaption className="menu-photo-caption tabular">
-              <span>{activeTab.label} service</span>
-              <span>{activeTab.windowLabel}</span>
+            <figcaption className="menu-photo-footer">
+              <div className="menu-photo-meta tabular">
+                <span className="menu-photo-label">{activeTab.label} service</span>
+                <span>{activeTab.windowLabel}</span>
+              </div>
+              <button
+                type="button"
+                className="menu-book-link"
+                onClick={() => onBookForTab(activeTab)}
+              >
+                <span>Book for {activeTab.label.toLowerCase()}</span>
+                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+              </button>
             </figcaption>
           </figure>
         </div>

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react';
 
-export default function GatheringsSection({ gatherings }) {
+export default function GatheringsSection({ gatherings, onRequestGroup }) {
   return (
     <section
       id="gatherings"
@@ -36,10 +36,14 @@ export default function GatheringsSection({ gatherings }) {
           </dl>
 
           <div className="gatherings-actions">
-            <a href="#book" className="btn btn-primary">
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={onRequestGroup}
+            >
               <span>Request a group table</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-            </a>
+            </button>
           </div>
         </div>
       </div>
