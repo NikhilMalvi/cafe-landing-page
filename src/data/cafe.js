@@ -40,10 +40,10 @@ export const cafe = {
   ],
 
   heroImage: {
-    src: '/images/hero.jpg',
-    alt: 'Flat white coffee in a matte off-white stoneware cup on a walnut bar against a deep night-green plaster wall',
-    width: 960,
-    height: 1280,
+    src: '/images/gallery-large.jpg',
+    alt: 'Linden House interior with walnut espresso counter, brushed brass pendant lamps, night-green lower walls, and tall sunlit windows',
+    width: 1280,
+    height: 960,
   },
 
   menuTabs: [
@@ -255,11 +255,12 @@ export const cafe = {
   gallery: [
     {
       id: 'g-large',
-      src: '/images/gallery-large.jpg',
-      alt: 'Quiet morning view across the walnut espresso counter, deep green lower walls, and sunlit window tables',
-      width: 1280,
-      height: 960,
+      src: '/images/hero.jpg',
+      alt: 'Signature flat white coffee in a matte stoneware cup on the dark walnut espresso bar',
+      width: 960,
+      height: 1280,
       featured: true,
+      objectPosition: 'center 74%',
     },
     {
       id: 'g-1',

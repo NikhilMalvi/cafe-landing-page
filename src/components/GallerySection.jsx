@@ -105,6 +105,7 @@ export default function GallerySection({ photos }) {
                 height={photo.height}
                 loading="lazy"
                 decoding="async"
+                style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
               />
             </button>
           ))}

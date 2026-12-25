@@ -30,66 +30,52 @@ export default function Hero({ city, timeZone, headline, description, status, ho
   return (
     <section id="top" className="surface-dark hero-section" aria-labelledby="hero-heading">
       <div className="container">
-        <div className="hero-frame hero-split">
-          <div className="hero-copy-col hero-animate">
-            <div className="hero-copy">
-              <p className="hero-status-line tabular" role="status" aria-live="polite">
-                <span className={dotClass} aria-hidden="true" />
-                <span>{status.label}</span>
-              </p>
+        <div className="hero-canvas">
+          <img
+            src={image.src}
+            alt={image.alt}
+            width={image.width}
+            height={image.height}
+            fetchPriority="high"
+            decoding="async"
+            className="hero-canvas-img"
+          />
+          <div className="hero-canvas-scrim" aria-hidden="true" />
 
+          <div className="hero-canvas-top hero-animate">
+            <p className="hero-status-pill tabular" role="status" aria-live="polite">
+              <span className={dotClass} aria-hidden="true" />
+              <span>{status.label}</span>
+            </p>
+            <p className="hero-clock-label tabular">
+              {city} · {clock}
+            </p>
+          </div>
+
+          <div className="hero-canvas-bottom hero-animate-delay">
+            <div className="hero-headline-block">
               <h1 id="hero-heading" className="heading-hero">
                 {headline}
               </h1>
-
               <p className="hero-description">{description}</p>
+            </div>
 
+            <div className="hero-action-cluster">
               <div className="hero-actions">
                 <a href="#book" className="btn btn-primary">
                   Book a table
                 </a>
-                <a href="#menu" className="btn btn-secondary-dark">
-                  See menu
+                <a href="#menu" className="btn btn-hero-ghost">
+                  <span>See menu</span>
+                  <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
                 </a>
               </div>
+              <a href="#visit" className="hero-inline-meta tabular">
+                <span>Today {todayHoursLabel}</span>
+                <ArrowUpRight size={15} strokeWidth={1.5} aria-hidden="true" />
+              </a>
             </div>
           </div>
-
-          <div className="hero-media-col hero-animate-delay">
-            <img
-              src={image.src}
-              alt={image.alt}
-              width={image.width}
-              height={image.height}
-              fetchPriority="high"
-              decoding="async"
-              className="hero-media-img"
-            />
-            <div className="hero-photo-tag tabular">
-              <span>{city}</span>
-              <span aria-hidden="true">·</span>
-              <span>{clock}</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="hero-meta-bar">
-          <div className="hero-meta-cell tabular">
-            <span className="hero-meta-label">Today</span>
-            <span className="hero-meta-value">{todayHoursLabel}</span>
-          </div>
-          <div className="hero-meta-cell">
-            <span className="hero-meta-label">Service</span>
-            <span className="hero-meta-value">Morning, afternoon, evening</span>
-          </div>
-          <a href="#visit" className="hero-meta-cell hero-meta-action">
-            <span>Find us</span>
-            <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
-          </a>
-          <a href="#menu" className="hero-meta-cell hero-meta-action">
-            <span>See menu</span>
-            <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
-          </a>
         </div>
       </div>
     </section>
