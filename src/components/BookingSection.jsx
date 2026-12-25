@@ -1,0 +1,350 @@
+import { useMemo, useState } from 'react';
+import {
+  formatTime12h,
+  getScheduleForDate,
+  getTodayIsoDate,
+  hasConfiguredHours,
+  parseTimeToMinutes,
+} from '../utils/time.js';
+
+export default function BookingSection({ cafe }) {
+  const todayIso = useMemo(() => getTodayIsoDate(cafe.timeZone), [cafe.timeZone]);
+  const hoursConfigured = useMemo(() => hasConfiguredHours(cafe.hours), [cafe.hours]);
+
+  const [values, setValues] = useState({
+    name: '',
+    phone: '',
+    date: '',
+    time: '',
+    guests: '',
+  });
+  const [errors, setErrors] = useState({});
+  const [submittedData, setSubmittedData] = useState(null);
+  const [copied, setCopied] = useState(false);
+
+  const selectedSchedule = useMemo(
+    () => (values.date ? getScheduleForDate(cafe.hours, values.date) : null),
+    [cafe.hours, values.date]
+  );
+
+  const timeHint = useMemo(() => {
+    if (!hoursConfigured) {
+      return 'Opening hours: [OPENING HOURS]';
+    }
+    if (!selectedSchedule) {
+      return 'Choose a date to see opening hours';
+    }
+    if (selectedSchedule.closed || !selectedSchedule.open || !selectedSchedule.close) {
+      return `${selectedSchedule.day}: closed`;
+    }
+    return `${selectedSchedule.day}: ${formatTime12h(selectedSchedule.open)} to ${formatTime12h(selectedSchedule.close)}`;
+  }, [hoursConfigured, selectedSchedule]);
+
+  const handleChange = (field) => (event) => {
+    const nextValue = event.target.value;
+    setValues((prev) => ({ ...prev, [field]: nextValue }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+
+    if (!values.name.trim() || values.name.trim().length < 2) {
+      nextErrors.name = 'Enter your name';
+    }
+
+    const phoneDigits = values.phone.replace(/\D/g, '');
+    if (!values.phone.trim()) {
+      nextErrors.phone = 'Enter your phone number';
+    } else if (phoneDigits.length < 7) {
+      nextErrors.phone = 'Enter a valid phone number';
+    }
+
+    if (!values.date) {
+      nextErrors.date = 'Choose a date';
+    } else if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date)) {
+      nextErrors.date = 'Enter a valid date';
+    } else if (values.date < todayIso) {
+      nextErrors.date = 'Choose today or a future date';
+    } else if (hoursConfigured) {
+      const daySchedule = getScheduleForDate(cafe.hours, values.date);
+      if (daySchedule && (daySchedule.closed || !daySchedule.open || !daySchedule.close)) {
+        nextErrors.date = `Closed on ${daySchedule.day}. Choose another day`;
+      }
+    }
+
+    if (!values.time) {
+      nextErrors.time = 'Choose a time';
+    } else {
+      const chosenMins = parseTimeToMinutes(values.time);
+      if (chosenMins === null) {
+        nextErrors.time = 'Enter a valid time';
+      } else if (hoursConfigured && values.date && !nextErrors.date) {
+        const daySchedule = getScheduleForDate(cafe.hours, values.date);
+        if (daySchedule && daySchedule.open && daySchedule.close) {
+          const openMins = parseTimeToMinutes(daySchedule.open);
+          const closeMins = parseTimeToMinutes(daySchedule.close);
+          if (chosenMins < openMins || chosenMins > closeMins) {
+            nextErrors.time = `Choose a time between ${formatTime12h(daySchedule.open)} and ${formatTime12h(daySchedule.close)}`;
+          }
+        }
+      }
+    }
+
+    const guestCount = Number(values.guests);
+    if (!values.guests.trim()) {
+      nextErrors.guests = 'Enter number of guests';
+    } else if (!Number.isInteger(guestCount) || guestCount < 1 || guestCount > 20) {
+      nextErrors.guests = 'Enter a whole number between 1 and 20';
+    }
+
+    return nextErrors;
+  };
+
+  const buildMessage = (data) =>
+    [
+      `Table booking request — ${cafe.name}`,
+      `Name: ${data.name.trim()}`,
+      `Phone: ${data.phone.trim()}`,
+      `Date: ${data.date}`,
+      `Time: ${formatTime12h(data.time)}`,
+      `Guests: ${data.guests}`,
+    ].join('\n');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      const firstKey = Object.keys(validationErrors)[0];
+      const fieldEl = document.getElementById(`booking-${firstKey}`);
+      fieldEl?.focus();
+      return;
+    }
+
+    const message = buildMessage(values);
+    const whatsappDigits = cafe.whatsappNumber ? cafe.whatsappNumber.replace(/\D/g, '') : '';
+    const whatsappUrl = whatsappDigits
+      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`
+      : null;
+
+    if (whatsappUrl) {
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    setSubmittedData({ message, whatsappUrl });
+    setCopied(false);
+  };
+
+  const handleCopy = async () => {
+    if (!submittedData) return;
+    try {
+      await navigator.clipboard.writeText(submittedData.message);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section id="book" className="surface-dark section" aria-labelledby="book-heading">
+      <div className="container booking-grid">
+        <div className="booking-intro">
+          <h2 id="book-heading" className="heading-section">
+            Book a table
+          </h2>
+          <p className="booking-lead">
+            Enter your details and we will prepare a WhatsApp message for the cafe. Your table is confirmed only when the cafe replies.
+          </p>
+          <p className="booking-note tabular">
+            WhatsApp: {cafe.whatsappDisplay}
+          </p>
+        </div>
+
+        <div className="booking-panel surface-white">
+          {submittedData ? (
+            <div className="booking-confirm" role="status" aria-live="polite">
+              <h3 className="booking-confirm-title">
+                {submittedData.whatsappUrl ? 'Send your message in WhatsApp' : 'Booking message ready'}
+              </h3>
+              <p className="booking-confirm-text">
+                {submittedData.whatsappUrl
+                  ? 'WhatsApp opened in a new tab with your details filled in. Press send there. Your table is confirmed only when the cafe replies.'
+                  : 'Add the real WhatsApp number in src/data/cafe.js to open WhatsApp automatically. Once connected, press send in WhatsApp — your table is confirmed only when the cafe replies.'}
+              </p>
+              <div className="booking-summary tabular">{submittedData.message}</div>
+              <div className="booking-confirm-actions">
+                {submittedData.whatsappUrl && (
+                  <a
+                    href={submittedData.whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    Open WhatsApp again
+                  </a>
+                )}
+                <button
+                  type="button"
+                  className="btn btn-outline-light-panel"
+                  onClick={handleCopy}
+                >
+                  {copied ? 'Message copied' : 'Copy message'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-outline-light-panel"
+                  onClick={() => setSubmittedData(null)}
+                >
+                  Edit details
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form className="booking-form" onSubmit={handleSubmit} noValidate>
+              <div className="field">
+                <label htmlFor="booking-name" className="field-label">
+                  Name
+                </label>
+                <input
+                  id="booking-name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  placeholder="Your full name"
+                  className="field-input"
+                  value={values.name}
+                  onChange={handleChange('name')}
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? 'booking-name-error' : undefined}
+                  required
+                />
+                {errors.name && (
+                  <p id="booking-name-error" className="field-error" role="alert">
+                    {errors.name}
+                  </p>
+                )}
+              </div>
+
+              <div className="field">
+                <label htmlFor="booking-phone" className="field-label">
+                  Phone number
+                </label>
+                <input
+                  id="booking-phone"
+                  name="phone"
+                  type="tel"
+                  autoComplete="tel"
+                  placeholder="With country code"
+                  className="field-input tabular"
+                  value={values.phone}
+                  onChange={handleChange('phone')}
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? 'booking-phone-error' : undefined}
+                  required
+                />
+                {errors.phone && (
+                  <p id="booking-phone-error" className="field-error" role="alert">
+                    {errors.phone}
+                  </p>
+                )}
+              </div>
+
+              <div className="form-row-two">
+                <div className="field">
+                  <label htmlFor="booking-date" className="field-label">
+                    Date
+                  </label>
+                  <input
+                    id="booking-date"
+                    name="date"
+                    type="date"
+                    min={todayIso}
+                    className="field-input tabular"
+                    value={values.date}
+                    onChange={handleChange('date')}
+                    aria-invalid={Boolean(errors.date)}
+                    aria-describedby={errors.date ? 'booking-date-error' : undefined}
+                    required
+                  />
+                  {errors.date && (
+                    <p id="booking-date-error" className="field-error" role="alert">
+                      {errors.date}
+                    </p>
+                  )}
+                </div>
+
+                <div className="field">
+                  <label htmlFor="booking-time" className="field-label">
+                    Time
+                  </label>
+                  <input
+                    id="booking-time"
+                    name="time"
+                    type="time"
+                    min={hoursConfigured && selectedSchedule?.open ? selectedSchedule.open : undefined}
+                    max={hoursConfigured && selectedSchedule?.close ? selectedSchedule.close : undefined}
+                    className="field-input tabular"
+                    value={values.time}
+                    onChange={handleChange('time')}
+                    aria-invalid={Boolean(errors.time)}
+                    aria-describedby={
+                      errors.time ? 'booking-time-error' : 'booking-time-hint'
+                    }
+                    required
+                  />
+                  {errors.time ? (
+                    <p id="booking-time-error" className="field-error" role="alert">
+                      {errors.time}
+                    </p>
+                  ) : (
+                    <p id="booking-time-hint" className="field-hint tabular">
+                      {timeHint}
+                    </p>
+                  )}
+                </div>
+              </div>
+
+              <div className="field">
+                <label htmlFor="booking-guests" className="field-label">
+                  Number of guests
+                </label>
+                <input
+                  id="booking-guests"
+                  name="guests"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={20}
+                  step={1}
+                  placeholder="2"
+                  className="field-input tabular"
+                  value={values.guests}
+                  onChange={handleChange('guests')}
+                  aria-invalid={Boolean(errors.guests)}
+                  aria-describedby={errors.guests ? 'booking-guests-error' : undefined}
+                  required
+                />
+                {errors.guests && (
+                  <p id="booking-guests-error" className="field-error" role="alert">
+                    {errors.guests}
+                  </p>
+                )}
+              </div>
+
+              <button type="submit" className="btn btn-primary btn-full">
+                Send booking on WhatsApp
+              </button>
+
+              <p className="form-helper-bottom">
+                Send the WhatsApp message that opens next. Your table is confirmed only when the cafe replies.
+              </p>
+            </form>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}

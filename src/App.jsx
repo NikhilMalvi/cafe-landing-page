@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react';
+import { cafe } from './data/cafe.js';
+import { getOpenStatus } from './utils/time.js';
+import Header from './components/Header.jsx';
+import Hero from './components/Hero.jsx';
+import MenuSection from './components/MenuSection.jsx';
+import StorySection from './components/StorySection.jsx';
+import GallerySection from './components/GallerySection.jsx';
+import ReviewsSection from './components/ReviewsSection.jsx';
+import BookingSection from './components/BookingSection.jsx';
+import VisitFooter from './components/VisitFooter.jsx';
+import PhoneActionBar from './components/PhoneActionBar.jsx';
+
+export default function App() {
+  const [status, setStatus] = useState(() => getOpenStatus(cafe.hours, cafe.timeZone));
+
+  useEffect(() => {
+    document.title = `${cafe.name} — ${cafe.city}`;
+    const timer = window.setInterval(() => {
+      setStatus(getOpenStatus(cafe.hours, cafe.timeZone));
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  return (
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+
+      <Header cafeName={cafe.name} />
+
+      <main id="main">
+        <Hero
+          headline={cafe.headline}
+          description={cafe.oneLineDescription}
+          status={status}
+          image={cafe.heroImage}
+        />
+
+        <MenuSection
+          tabs={cafe.menuTabs}
+          currency={cafe.currency}
+          timeZone={cafe.timeZone}
+        />
+
+        <StorySection story={cafe.story} />
+
+        <GallerySection photos={cafe.gallery} />
+
+        <ReviewsSection reviews={cafe.reviews} />
+
+        <BookingSection cafe={cafe} />
+      </main>
+
+      <VisitFooter cafe={cafe} />
+
+      <PhoneActionBar />
+    </>
+  );
+}
