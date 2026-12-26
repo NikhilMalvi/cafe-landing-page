@@ -1,45 +1,58 @@
-/* Linden House — warm espresso, linen & brass stylesheet.
- * Palette: 60% Warm Linen (#F6F2EB) / Tonal Linen (#EFEAE0) / Warm Chalk (#FCF9F4),
- *          30% Deep Espresso (#1F1915) / Raised (#2D241E) / Footer (#16120F),
- *          10% Burnished Brass (#CE9147; #8A5820 on light, #E5B677 on dark),
- *          Semantic only: green open/today state, Crimson (#BE123C) form errors.
+/* Linden House — rich no-white cafe palette (Linden Green, Espresso, Sand, Sage, Clay & Brass).
+ * Palette: Deep Linden Green (#142921) / Footer (#0E1F18),
+ *          Warm Espresso (#241B16) / Raised (#332720),
+ *          Warm Honey-Sand (#EADBC2) / Raised (#DFCCA9),
+ *          Eucalyptus Sage (#C9D8CB) / Raised (#B8CAB9),
+ *          Warm Clay (#E8CEBE) / Raised (#DABBA7),
+ *          Warm Parchment (#F5EBD8) form sheet,
+ *          Burnished Brass (#D69848; #6F420E on sand/sage, #EBC07E on dark),
+ *          Deep Crimson (#9E1030) for form errors only.
  * Type:    Fraunces Bold/ExtraBold (display) + Manrope (body/UI) + IBM Plex Mono (prices/meta).
  * Motion:  One calm fade-and-rise on <section> elements inside <main>; Header & Footer static.
  */
 :root {
-  /* 30% Deep Roasted Espresso */
-  --ink-deep: #1f1915;
-  --ink-surface: #2d241e;
-  --pine-deep: #16120f;
+  /* Deep brand anchors (green kept + warm espresso companion) */
+  --ink-deep: #142921;
+  --ink-surface: #1e3a30;
+  --pine-deep: #0e1f18;
+  --espresso: #241b16;
+  --espresso-surface: #332720;
 
-  /* 60% Warm Linen */
-  --bone: #f6f2eb;
-  --bone-tonal: #efeae0;
-  --bone-raised: #e8e0d3;
-  --chalk: #fcf9f4;
+  /* Rich colored mid-tone surfaces (zero stark white sections) */
+  --bone: #eadbc2;
+  --bone-raised: #dfcca9;
+  --sage: #c9d8cb;
+  --sage-raised: #b8cab9;
+  --clay: #e8cebe;
+  --clay-raised: #dabba7;
+  --chalk: #f5ebd8;
 
   /* Text roles */
-  --text-dark: #1e1915;
-  --text-muted-light: #574f47;
-  --text-light: #f7f3ec;
-  --text-muted-dark: #cfc6bc;
+  --text-dark: #18201b;
+  --text-muted-light: #463c30;
+  --text-muted-sage: #2f4236;
+  --text-muted-clay: #4e3a31;
+  --text-muted-parchment: #4b4034;
+  --text-light: #f5eee2;
+  --text-muted-dark: #c6d6cc;
+  --text-muted-espresso: #d4c9be;
 
-  /* 10% Burnished Brass accent */
-  --brass: #ce9147;
-  --brass-hover: #dca058;
-  --brass-light: #e5b677;
-  --brass-ink: #8a5820;
+  /* Burnished Brass accent */
+  --brass: #d69848;
+  --brass-hover: #e2a85c;
+  --brass-light: #ebc07e;
+  --brass-ink: #6f420e;
 
   /* Semantic state colors */
   --open-green: #4ade80;
-  --closed-coral: #e0907a;
-  --crimson: #be123c;
+  --closed-coral: #e89078;
+  --crimson: #9e1030;
 
   /* Hairlines */
-  --rule-light: rgba(30, 25, 21, 0.12);
-  --rule-light-strong: rgba(30, 25, 21, 0.24);
-  --rule-dark: rgba(247, 243, 236, 0.15);
-  --rule-dark-strong: rgba(247, 243, 236, 0.34);
+  --rule-light: rgba(24, 32, 27, 0.16);
+  --rule-light-strong: rgba(24, 32, 27, 0.30);
+  --rule-dark: rgba(245, 238, 226, 0.16);
+  --rule-dark-strong: rgba(245, 238, 226, 0.34);
 
   /* Spacing rhythm */
   --s1: 8px;
@@ -164,12 +177,12 @@ button {
 }
 
 /* Focus rings */
-.surface-dark :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+:is(.surface-dark, .surface-espresso) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--brass-light);
   outline-offset: 3px;
 }
 
-:is(.surface-light, .surface-chalk) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+:is(.surface-sand, .surface-sage, .surface-clay, .surface-chalk) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--ink-deep);
   outline-offset: 3px;
 }
@@ -194,15 +207,30 @@ button {
   outline-offset: 3px;
 }
 
-/* Surfaces & Container */
+/* Surfaces & Container (zero stark white sections) */
 .surface-dark {
   background-color: var(--ink-deep);
   color: var(--text-muted-dark);
 }
 
-.surface-light {
+.surface-espresso {
+  background-color: var(--espresso);
+  color: var(--text-muted-espresso);
+}
+
+.surface-sand {
   background-color: var(--bone);
   color: var(--text-muted-light);
+}
+
+.surface-sage {
+  background-color: var(--sage);
+  color: var(--text-muted-sage);
+}
+
+.surface-clay {
+  background-color: var(--clay);
+  color: var(--text-muted-clay);
 }
 
 .container {
@@ -259,11 +287,11 @@ button {
   text-wrap: balance;
 }
 
-.surface-dark .display-section {
+:is(.surface-dark, .surface-espresso) .display-section {
   color: var(--text-light);
 }
 
-.surface-light .display-section {
+:is(.surface-sand, .surface-sage, .surface-clay) .display-section {
   color: var(--text-dark);
 }
 
@@ -313,7 +341,7 @@ button {
 
 .btn-espresso {
   background-color: var(--ink-deep);
-  color: var(--bone);
+  color: var(--text-light);
 }
 
 .btn-espresso:hover {
@@ -332,8 +360,8 @@ button {
 }
 
 .btn-hero-outline {
-  background-color: rgba(22, 18, 15, 0.62);
-  border-color: rgba(247, 243, 236, 0.44);
+  background-color: rgba(14, 31, 24, 0.62);
+  border-color: rgba(245, 238, 226, 0.44);
   color: var(--text-light);
 }
 
@@ -386,8 +414,20 @@ button {
   background-color: var(--ink-surface);
 }
 
-.surface-light .photo-frame {
+.surface-sand .photo-frame {
   background-color: var(--bone-raised);
+}
+
+.surface-sage .photo-frame {
+  background-color: var(--sage-raised);
+}
+
+.surface-clay .photo-frame {
+  background-color: var(--clay-raised);
+}
+
+.surface-espresso .photo-frame {
+  background-color: var(--espresso-surface);
 }
 
 .photo-frame img {
@@ -432,7 +472,7 @@ button {
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(22, 18, 15, 0.92);
+  background-color: rgba(14, 31, 24, 0.92);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom-color: var(--rule-dark);
@@ -526,8 +566,8 @@ button {
   min-width: 44px;
   padding-inline: var(--s2);
   border-radius: var(--r-control);
-  border: 1px solid rgba(247, 243, 236, 0.36);
-  background-color: rgba(22, 18, 15, 0.56);
+  border: 1px solid rgba(245, 238, 226, 0.36);
+  background-color: rgba(14, 31, 24, 0.56);
   color: var(--text-light);
   font-size: 14px;
   font-weight: 600;
@@ -623,11 +663,11 @@ button {
   inset: 0;
   background: linear-gradient(
     to bottom,
-    rgba(22, 18, 15, 0.72) 0%,
-    rgba(22, 18, 15, 0.28) 24%,
-    rgba(22, 18, 15, 0.16) 44%,
-    rgba(22, 18, 15, 0.68) 68%,
-    rgba(22, 18, 15, 0.94) 100%
+    rgba(14, 31, 24, 0.72) 0%,
+    rgba(14, 31, 24, 0.28) 24%,
+    rgba(14, 31, 24, 0.16) 44%,
+    rgba(14, 31, 24, 0.68) 68%,
+    rgba(14, 31, 24, 0.94) 100%
   );
   pointer-events: none;
 }
@@ -825,7 +865,8 @@ button {
 }
 
 .tab-btn[aria-selected='true'] {
-  color: var(--bone);
+  color: var(--text-light);
+  font-weight: 700;
 }
 
 .menu-meta {
@@ -1080,22 +1121,23 @@ button {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Our story — redesigned asymmetric editorial spread (tonal linen)           */
+/* Our story — redesigned asymmetric editorial spread (Eucalyptus Sage)       */
 /* -------------------------------------------------------------------------- */
 .story-band {
-  background-color: var(--bone-tonal);
-  color: var(--text-muted-light);
-  border-top: 1px solid var(--rule-light);
-  border-bottom: 1px solid var(--rule-light);
+  background-color: var(--sage);
+  color: var(--text-muted-sage);
 }
 
-.story-band .display-section {
-  color: var(--text-dark);
+.story-photo {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: var(--sage-raised);
 }
 
-.story-band :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--ink-deep);
-  outline-offset: 3px;
+.story-caption {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted-sage);
 }
 
 .story-top-row {
@@ -1189,7 +1231,7 @@ button {
 .story-stat-label {
   font-size: 12px;
   line-height: 18px;
-  color: var(--text-muted-light);
+  color: var(--text-muted-sage);
 }
 
 .story-chapters {
@@ -1215,7 +1257,7 @@ button {
 .story-chapter-text {
   font-size: 15px;
   line-height: 1.6;
-  color: var(--text-muted-light);
+  color: var(--text-muted-sage);
 }
 
 .story-link {
@@ -1277,7 +1319,7 @@ button {
 .gallery-hint {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-light);
+  color: var(--text-muted-clay);
 }
 
 .gallery-grid {
@@ -1292,7 +1334,7 @@ button {
   width: 100%;
   padding: 0;
   border: 0;
-  background-color: var(--bone-raised);
+  background-color: var(--clay-raised);
   border-radius: var(--r-media);
   overflow: hidden;
   aspect-ratio: 4 / 3;
@@ -1311,7 +1353,7 @@ button {
   bottom: 12px;
   padding: 4px 12px;
   border-radius: var(--r-tag);
-  background-color: rgba(22, 18, 15, 0.92);
+  background-color: rgba(14, 31, 24, 0.92);
   color: var(--text-light);
   font-size: 12px;
   line-height: 16px;
@@ -1479,7 +1521,7 @@ button {
 .craft-intro {
   font-size: 17px;
   line-height: 1.65;
-  color: var(--text-muted-dark);
+  color: var(--text-muted-espresso);
   max-width: 44ch;
 }
 
@@ -1514,7 +1556,7 @@ button {
 .craft-pillar-desc {
   font-size: 15px;
   line-height: 1.6;
-  color: var(--text-muted-dark);
+  color: var(--text-muted-espresso);
 }
 
 @media (min-width: 768px) {
@@ -1634,7 +1676,7 @@ button {
 .reviews-sample-note {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-dark);
+  color: var(--text-muted-espresso);
 }
 
 .reviews-asymmetric {
@@ -1687,7 +1729,7 @@ button {
 .review-author {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-dark);
+  color: var(--text-muted-espresso);
 }
 
 .review-author-featured {
@@ -1729,7 +1771,7 @@ button {
 .faq-intro {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--text-muted-light);
+  color: var(--text-muted-sage);
   max-width: 34ch;
 }
 
@@ -1791,7 +1833,7 @@ button {
 .faq-trigger[aria-expanded='true'] .faq-icon {
   background-color: var(--ink-deep);
   border-color: var(--ink-deep);
-  color: var(--bone);
+  color: var(--text-light);
 }
 
 .faq-trigger[aria-expanded='true'] .faq-icon-svg {
@@ -1824,7 +1866,7 @@ button {
 .faq-answer {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--text-muted-light);
+  color: var(--text-muted-sage);
   max-width: 58ch;
 }
 
@@ -2063,13 +2105,13 @@ button {
 .choice-pill-btn[aria-pressed='true'] {
   background-color: var(--ink-deep);
   border-color: var(--ink-deep);
-  color: var(--bone);
+  color: var(--text-light);
 }
 
 .field-hint {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-light);
+  color: var(--text-muted-parchment);
 }
 
 .field-error {
@@ -2082,7 +2124,7 @@ button {
 .form-helper-bottom {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-light);
+  color: var(--text-muted-parchment);
 }
 
 .booking-confirm {
@@ -2216,11 +2258,11 @@ button {
   align-items: center;
   padding: 2px 8px;
   border-radius: var(--r-tag);
-  background-color: #234f3e;
-  color: #bfeac9;
+  background-color: #21523c;
+  color: #c4ead0;
   font-size: 12px;
   line-height: 18px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .footer-contact-list {

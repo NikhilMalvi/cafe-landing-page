@@ -13,7 +13,7 @@ export default function ReviewsSection({ reviews, isSample }) {
     <section
       ref={sectionRef}
       id="reviews"
-      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-espresso section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="reviews-heading"
     >
       <div className="container">

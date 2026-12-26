@@ -78,7 +78,7 @@ export default function GallerySection({ photos }) {
     <section
       ref={sectionRef}
       id="gallery"
-      className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-clay section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="gallery-heading"
     >
       <div className="container">

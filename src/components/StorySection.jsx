@@ -29,7 +29,7 @@ export default function StorySection({ story, city }) {
     <section
       ref={sectionRef}
       id="story"
-      className={`story-band section motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-sage story-band section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="story-heading"
     >
       <div className="container">

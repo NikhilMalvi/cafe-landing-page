@@ -8,7 +8,7 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
     <section
       ref={sectionRef}
       id="gatherings"
-      className={`surface-light section section-divider-light motion-section motion-clip-x${visible ? ' is-in' : ''}`}
+      className={`surface-sand section motion-section motion-clip-x${visible ? ' is-in' : ''}`}
       aria-labelledby="gatherings-heading"
     >
       <div className="container gatherings-spread">
