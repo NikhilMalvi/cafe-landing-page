@@ -1,6 +1,6 @@
 # Linden House — Cafe Landing Page
 
-Single-page React landing page built with Vite using a rich **no-white** architectural cafe palette drawn directly from the room (**Deep Linden Green `#142921`** / **Footer `#0E1F18`**, **Warm Espresso `#241B16`**, **Warm Honey-Sand `#EADBC2`**, **Eucalyptus Sage `#C9D8CB`**, **Warm Clay `#E8CEBE`**, **Warm Parchment `#F5EBD8`** form sheet, **Burnished Brass `#D69848`**, and **Deep Crimson `#9E1030`** for form errors), paired with bold **`Fraunces`**, **`Manrope`**, and **`IBM Plex Mono`**, and 12 unique cafe photographs.
+Single-page React landing page built with Vite using a rich **no-white** architectural cafe palette drawn directly from the room (**Deep Linden Green `#142921`** / **Footer `#0E1F18`**, **Warm Espresso `#241B16`**, **Warm Honey-Sand `#EADBC2`**, **Eucalyptus Sage `#C9D8CB`**, **Warm Clay `#E8CEBE`**, **Warm Parchment `#F5EBD8`** form sheet, **Burnished Brass `#D69848`**, and **Deep Crimson `#9E1030`** for form errors), paired with **`Newsreader`** (medium `500`), **`DM Sans`**, and **`IBM Plex Mono`**, and 12 unique cafe photographs.
 
 > **Sample data:** Currently populated with fictional preview data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, gallery caption, and booking-hours rule works out of the box. Replace it with real cafe details before launch.
 
