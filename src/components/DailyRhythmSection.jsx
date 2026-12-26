@@ -33,6 +33,7 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
             return (
               <li
                 key={phase.id}
+                data-phase={phase.id}
                 className="rhythm-item anim-rise"
                 style={{ '--stagger': `${80 + idx * 80}ms` }}
               >

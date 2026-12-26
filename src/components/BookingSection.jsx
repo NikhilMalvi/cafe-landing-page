@@ -504,7 +504,7 @@ export default function BookingSection({ cafe, preset }) {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-espresso btn-full">
+              <button type="submit" className="btn btn-terracotta btn-full">
                 <span>Send booking on WhatsApp</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>

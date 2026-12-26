@@ -7,7 +7,7 @@ export default function CraftSection({ craft }) {
     <section
       ref={sectionRef}
       id="craft"
-      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-cocoa section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="craft-heading"
     >
       <div className="container">
