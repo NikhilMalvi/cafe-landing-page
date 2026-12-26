@@ -28,7 +28,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
         <div className="visit-top-row">
           <div className="visit-title-block">
             <h2 id="visit-heading" className="display-section">
-              Visit <em>us</em>
+              Visit us
             </h2>
             <p className="visit-address">{cafe.address}</p>
           </div>
@@ -170,7 +170,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
                 <a href="#menu" className="footer-nav-link">Menu through the day</a>
               </li>
               <li>
-                <a href="#rhythm" className="footer-nav-link">Three shifts of light</a>
+                <a href="#rhythm" className="footer-nav-link">Morning to night</a>
               </li>
               <li>
                 <a href="#story" className="footer-nav-link">Our story</a>
@@ -179,10 +179,10 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
                 <a href="#gallery" className="footer-nav-link">Inside the room</a>
               </li>
               <li>
-                <a href="#craft" className="footer-nav-link">Sourcing &amp; kitchen</a>
+                <a href="#craft" className="footer-nav-link">Coffee and kitchen</a>
               </li>
               <li>
-                <a href="#gatherings" className="footer-nav-link">The long table</a>
+                <a href="#gatherings" className="footer-nav-link">Group tables</a>
               </li>
               {hasReviews && (
                 <li>
@@ -205,7 +205,7 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
           <div className="footer-bottom-right">
             {cafe.isSampleData && (
               <span className="footer-sample-text">
-                Sample preview data — edit src/data/cafe.js
+                Preview data
               </span>
             )}
             <a href="#top" className="footer-back-top">

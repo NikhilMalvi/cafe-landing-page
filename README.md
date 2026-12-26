@@ -32,24 +32,24 @@ All copy, opening hours, menu items, daily rhythm shifts, gallery captions, FAQs
 
 Alternating full-bleed bands inside `<main>`:
 
-1. **Hero** (dark, full-width edge-to-edge) — Live open/closed status & clock line, oversized `Instrument Serif` title, dual CTAs, and bottom mono info rail.
-2. **Menu through the day** (light) — Sliding pill tabs (`Morning`, `Afternoon`, `Evening`) with 12-col split list + sticky photo and preset reservation button.
-3. **Three shifts of light** (dark) — 3-photo `4/3` triptych linking straight into each menu tab.
-4. **Our story** (light) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
+1. **Hero** (dark, full-width edge-to-edge) — Live open/closed status & clock line, upright `Instrument Serif` title, dual CTAs, and bottom mono info rail.
+2. **Menu through the day** (light) — Tabbed menu (`Morning`, `Afternoon`, `Evening`) shifting accents dynamically per time of day, with 12-col split list + sticky photo and preset reservation button.
+3. **Morning to night** (dark) — 3-photo `4/3` triptych linking straight into each menu tab.
+4. **Our story** (sage) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
 5. **Inside the room** (light) — Uneven 5-photo lookbook with hover captions and full keyboard-trapped lightbox.
-6. **Sourcing & kitchen** (dark) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
-7. **The long table** (light) — Group booking showcase prefilling `6` guests at `18:00`.
-8. **Guest notes** (dark) — Asymmetric editorial pull-quotes (clearly labeled sample data).
-9. **Good to know** (light) — Sticky heading paired with accessible `inert` accordion items.
-10. **Reserve a table** (dark) — Single Warm Chalk form panel with opening-hours validation, quick time/guest chips, and WhatsApp message builder.
+6. **Coffee and kitchen** (roasted cocoa) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
+7. **Group tables** (sand) — Group booking showcase prefilling `6` guests at `18:00`.
+8. **Guest notes** (midnight petrol) — Asymmetric upright pull-quotes (clearly labeled preview reviews).
+9. **Good to know** (sage) — Sticky heading paired with accessible `inert` accordion items.
+10. **Reserve a table** (dark) — Single Warm Chalk form panel with opening-hours validation, quick time/guest buttons, and WhatsApp message builder.
 
 The transparent sticky **Header** and 3-band **Footer** (`Visit us`) stay static without scroll-reveal animations.
 
 ## Accessibility & motion
 
-- GPU-composited scroll and load animations on every `<section>` inside `<main>`, with `Header` and `VisitFooter` kept strictly free of entrance animations; full `prefers-reduced-motion: reduce` support.
+- Quiet GPU-composited fade-and-rise motion on `<section>` elements inside `<main>`, with `Header` and `VisitFooter` kept strictly free of entrance animations; full `prefers-reduced-motion: reduce` support.
 - Flat editorial surfaces with soft shadows reserved strictly for the scrolled sticky header and mobile action bar.
-- Roving-`tabIndex` arrow-key navigation on `Morning` / `Afternoon` / `Evening` tabs, synced with the **Three shifts of light** section.
+- Roving-`tabIndex` arrow-key navigation on `Morning` / `Afternoon` / `Evening` tabs, synced with the **Morning to night** section.
 - Full `Tab` / `Shift+Tab` focus trap, `ArrowLeft` / `ArrowRight`, and `Escape` close with focus restoration in the gallery lightbox.
 - Multi-error validation summary (`role="alert"`) with clickable field links, inline errors, past-date blocking, and opening-hours validation on the booking form.
 - Collapsed FAQ panels marked `inert`, and scroll padding/margins tuned so keyboard focus clears both the sticky header and bottom action bar.

@@ -176,21 +176,21 @@ export const cafe = {
     {
       id: 'morning',
       title: 'Morning',
-      window: '08:00 — 12:00',
+      window: '8 am – 12 pm',
       summary: 'Pour-over coffee, croissants out of the oven, and eggs on sourdough',
       cta: 'View morning menu',
     },
     {
       id: 'afternoon',
       title: 'Afternoon',
-      window: '12:00 — 17:00',
+      window: '12 pm – 5 pm',
       summary: 'Iced latte, cold brew tonic, and open sourdough tartines',
       cta: 'View afternoon menu',
     },
     {
       id: 'evening',
       title: 'Evening',
-      window: '17:00 — Close',
+      window: '5 pm – close',
       summary: 'Short espresso, salted caramel tart, cascara fizz, and hot cacao',
       cta: 'View evening menu',
     },
@@ -198,7 +198,7 @@ export const cafe = {
 
   story: {
     heading: 'Our story',
-    text: 'We opened Linden House on 12th Main to serve coffee and food through the whole day — espresso and pastry at opening, tartines in the afternoon, and dessert after five. Dough is proofed overnight, beans are roasted weekly, and tables stay unhurried.',
+    text: 'We opened Linden House on 12th Main to serve coffee and food all day: espresso and pastry at opening, tartines in the afternoon, and dessert after five. Dough is proofed overnight, beans are roasted weekly, and tables stay unhurried.',
     image: {
       src: '/images/our-story.jpg',
       alt: 'Barista hands pouring hot water from a black gooseneck kettle into a ceramic coffee dripper',
@@ -208,7 +208,7 @@ export const cafe = {
   },
 
   craft: {
-    heading: 'Sourcing and kitchen',
+    heading: 'Coffee and kitchen',
     intro: 'Roasted weekly, baked each morning, and bought directly from local producers',
     image: {
       src: '/images/craft-beans.jpg',
@@ -302,7 +302,7 @@ export const cafe = {
     details: [
       { label: 'Group size', value: '6 to 14 guests' },
       { label: 'Times', value: 'Tue – Sun, 10 am or 6 pm' },
-      { label: 'Menu', value: 'Sharing board or a la carte' },
+      { label: 'Menu', value: 'Sharing board or à la carte' },
       { label: 'Notice', value: '48 hours via WhatsApp' },
     ],
   },
@@ -345,17 +345,17 @@ export const cafe = {
     {
       quote:
         'Stopped by for a pour-over before nine and took home two cardamom buns for the weekend.',
-      author: 'Meera Nair',
+      author: 'Karthik Menon',
     },
     {
       quote:
         'The tomato tartine and iced latte are our regular Friday lunch order now.',
-      author: 'Rohan Kulkarni',
+      author: 'Divya Shetty',
     },
     {
       quote:
         'Had the salted caramel tart and an espresso after work. Calm room and quick service.',
-      author: 'Ananya Rao',
+      author: 'Siddharth Pai',
     },
   ],
 };

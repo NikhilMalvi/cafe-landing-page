@@ -42,7 +42,7 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
       <div className="container">
         <div className="menu-header anim-rise">
           <h2 id="menu-heading" className="display-section">
-            Menu <em>through the day</em>
+            Menu through the day
           </h2>
 
           <div className="menu-controls">

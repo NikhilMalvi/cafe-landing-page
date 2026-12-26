@@ -47,12 +47,12 @@ export default function Hero({ city, timeZone, description, status, hours, image
               <p className="hero-status-line mono anim-hero-1" role="status" aria-live="polite">
                 <span className={dotClass} aria-hidden="true" />
                 <span>{status.label}</span>
-                <span className="hero-sep" aria-hidden="true">/</span>
+                <span className="hero-sep" aria-hidden="true">·</span>
                 <span>{city} {clock}</span>
               </p>
 
               <h1 id="hero-heading" className="display-hero anim-hero-2">
-                Linden <em>House</em>
+                Linden House
               </h1>
 
               <p className="hero-description anim-hero-3">{description}</p>

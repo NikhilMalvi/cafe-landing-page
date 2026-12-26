@@ -25,7 +25,7 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
 
         <div className="gatherings-copy anim-slide-right" style={{ '--stagger': '80ms' }}>
           <h2 id="gatherings-heading" className="display-section">
-            The long <em>table</em>
+            Group tables
           </h2>
 
           <p className="gatherings-desc">{gatherings.description}</p>
@@ -49,7 +49,7 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
               className="btn btn-terracotta"
               onClick={onRequestGroup}
             >
-              <span>Request the long table</span>
+              <span>Request a group table</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>

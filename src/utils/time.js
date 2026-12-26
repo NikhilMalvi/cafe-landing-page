@@ -90,7 +90,8 @@ export function formatClockNow(timeZone) {
         .formatToParts(new Date())
         .find((part) => part.type === 'timeZoneName');
       if (tzPart?.value) {
-        zoneSuffix = ` ${tzPart.value}`;
+        const cleanZone = tzPart.value === 'GMT+5:30' ? 'IST' : tzPart.value;
+        zoneSuffix = ` ${cleanZone}`;
       }
     } catch {
       zoneSuffix = '';

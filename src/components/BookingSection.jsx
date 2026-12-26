@@ -237,7 +237,7 @@ export default function BookingSection({ cafe, preset }) {
       <div className="container booking-grid">
         <div className="booking-intro anim-rise">
           <h2 id="book-heading" className="display-section">
-            Reserve a <em>table</em>
+            Reserve a table
           </h2>
 
           <p className="booking-lead">

@@ -25,7 +25,7 @@ export default function CraftSection({ craft }) {
 
           <div className="craft-top-copy anim-rise" style={{ '--stagger': '90ms' }}>
             <h2 id="craft-heading" className="display-section">
-              Sourcing <em>&amp; kitchen</em>
+              Coffee and kitchen
             </h2>
             <p className="craft-intro">{craft.intro}</p>
           </div>

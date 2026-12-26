@@ -25,7 +25,7 @@ export default function StorySection({ story, city }) {
         <div className="story-bleed-copy">
           <div className="story-copy-inner">
             <h2 id="story-heading" className="display-section anim-rise" style={{ '--stagger': '60ms' }}>
-              Our <em>story</em>
+              Our story
             </h2>
 
             <p className="story-lead anim-rise" style={{ '--stagger': '120ms' }}>

@@ -84,7 +84,7 @@ export default function GallerySection({ photos }) {
       <div className="container">
         <div className="gallery-header anim-rise">
           <h2 id="gallery-heading" className="display-section">
-            Inside <em>the room</em>
+            Inside the room
           </h2>
           <p className="gallery-hint mono">5 views · Select to expand</p>
         </div>
@@ -136,7 +136,7 @@ export default function GallerySection({ photos }) {
         >
           <div className="lightbox-topbar">
             <span className="lightbox-count mono" aria-live="polite">
-              {String(selectedIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
+              {selectedIndex + 1} of {photos.length}
             </span>
             <button
               ref={closeBtnRef}

@@ -19,11 +19,11 @@ export default function ReviewsSection({ reviews, isSample }) {
       <div className="container">
         <div className="reviews-header anim-rise">
           <h2 id="reviews-heading" className="display-section">
-            Guest <em>notes</em>
+            Guest notes
           </h2>
           {isSample && (
             <p className="reviews-sample-note mono">
-              Sample quotes — replace before launch
+              Preview reviews
             </p>
           )}
         </div>

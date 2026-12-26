@@ -20,7 +20,7 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
       <div className="container">
         <div className="rhythm-header anim-rise">
           <h2 id="rhythm-heading" className="display-section">
-            Three shifts of <em>light</em>
+            Morning to night
           </h2>
           <p className="rhythm-intro">
             One room from first pour at eight until late dessert under brass lamps
