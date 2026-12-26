@@ -1,6 +1,6 @@
 # Linden House — Cafe Landing Page
 
-Single-page React landing page built with Vite using a restrained **60-30-10** palette drawn from the cafe room (**60% Warm Linen `#F7F4EE`** / **Warm Chalk `#FCFAF6`**, **30% Deep Linden Pine `#152822`** / **Footer `#10201B`**, **10% Burnished Brass `#C98E48`** with accessible `#8C5C24` on light and `#E3B474` on dark, plus **Crimson `#BE123C`** strictly for form errors), paired with **`Instrument Serif`**, **`Plus Jakarta Sans`**, and **`IBM Plex Mono`**, and 12 unique cafe photographs.
+Single-page React landing page built with Vite using a restrained **60-30-10** palette drawn from the cafe's walnut bar, linen, and brass lamps (**60% Warm Linen `#F6F2EB`** / **Tonal Linen `#EFEAE0`** / **Warm Chalk `#FCF9F4`**, **30% Deep Espresso `#1F1915`** / **Footer `#16120F`**, **10% Burnished Brass `#CE9147`** with accessible `#8A5820` on light and `#E5B677` on dark, plus **Crimson `#BE123C`** strictly for form errors and semantic green strictly for open/today status), paired with bold **`Fraunces`**, **`Manrope`**, and **`IBM Plex Mono`**, and 12 unique cafe photographs.
 
 > **Sample data:** Currently populated with fictional preview data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, gallery caption, and booking-hours rule works out of the box. Replace it with real cafe details before launch.
 
@@ -35,7 +35,7 @@ Alternating full-bleed bands inside `<main>`:
 1. **Hero** (dark, full-width edge-to-edge) — Live open/closed status & clock line, upright `Instrument Serif` title, dual CTAs, and bottom mono info rail.
 2. **Menu through the day** (light) — Tabbed menu (`Morning`, `Afternoon`, `Evening`) with 12-col split list + sticky photo and preset reservation button.
 3. **Morning to night** (dark) — 3-photo `4/3` triptych linking straight into each menu tab.
-4. **Our story** (light) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
+4. **Our story** (tonal linen) — Redesigned asymmetric editorial spread with top statement row, framed pour-over portrait, bold 3-stat strip, and 3-chapter day breakdown.
 5. **Inside the room** (light) — Uneven 5-photo lookbook with hover captions and full keyboard-trapped lightbox.
 6. **Coffee and kitchen** (dark) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
 7. **Group tables** (light) — Group booking showcase prefilling `6` guests at `18:00`.
