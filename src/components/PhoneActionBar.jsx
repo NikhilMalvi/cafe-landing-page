@@ -35,10 +35,10 @@ export default function PhoneActionBar() {
         </a>
         <a
           href="#book"
-          className="btn btn-primary"
+          className="btn btn-brass"
           tabIndex={bookingVisible ? -1 : 0}
         >
-          Book a table
+          Reserve
         </a>
       </div>
     </nav>

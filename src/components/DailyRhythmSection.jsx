@@ -19,11 +19,11 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
     >
       <div className="container">
         <div className="rhythm-header anim-rise">
-          <h2 id="rhythm-heading" className="heading-section">
-            Three parts of the day
+          <h2 id="rhythm-heading" className="display-section">
+            Three shifts of <em>light</em>
           </h2>
           <p className="rhythm-intro">
-            Jump directly into morning, afternoon, or evening service
+            One room from first pour at eight until late dessert under brass lamps
           </p>
         </div>
 
@@ -50,7 +50,7 @@ export default function DailyRhythmSection({ phases, menuTabs, onSelectMenuTab }
                 )}
 
                 <div className="rhythm-body">
-                  <p className="rhythm-window tabular">{phase.window}</p>
+                  <p className="rhythm-window mono">{phase.window}</p>
                   <h3 className="rhythm-title">{phase.title}</h3>
                   <p className="rhythm-summary">{phase.summary}</p>
                   <button

@@ -76,9 +76,9 @@ export default function App() {
 
         <StorySection story={cafe.story} city={cafe.city} />
 
-        <CraftSection craft={cafe.craft} />
-
         <GallerySection photos={cafe.gallery} />
+
+        <CraftSection craft={cafe.craft} />
 
         <GatheringsSection
           gatherings={cafe.gatherings}
@@ -91,9 +91,9 @@ export default function App() {
           }
         />
 
-        <FaqSection faqs={cafe.faqs} />
-
         <ReviewsSection reviews={cafe.reviews} isSample={cafe.isSampleData} />
+
+        <FaqSection faqs={cafe.faqs} />
 
         <BookingSection cafe={cafe} preset={bookingPreset} />
       </main>

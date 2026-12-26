@@ -1,8 +1,8 @@
 # Linden House — Cafe Landing Page
 
-Single-page React landing page built with Vite using the **one cafe through the day** palette (`#0A1514` Night green, `#F5F5F3` Paper, `#FFFFFF` White, `#141414` Ink, `#535353` Grey, `#CCCCCC` Light grey, `#CA8E46` Caramel, and `#E11D48` for form errors on white), `Lora` 600 + `Geist` 400/500 typography, and cohesive cafe photography.
+Single-page React landing page built with Vite using a warm architectural hospitality design system (**Deep Espresso-Forest `#0E1311`**, **Raised `#171E1B`**, **Bone Linen `#F6F3EC`**, **Warm Chalk `#FCFAF6`**, **Charcoal Ink `#171512`**, **Umber `#5A544B`**, **Burnished Brass `#C88E4B`**, and **Crimson `#BE123C`** for form errors), paired with **`Instrument Serif`**, **`Plus Jakarta Sans`**, and **`IBM Plex Mono`**, plus 12 unique cafe photographs.
 
-> **Sample data:** Currently populated with fictional preview data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, and booking-hours rule works out of the box. Replace it with real cafe details before launch.
+> **Sample data:** Currently populated with fictional preview data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, gallery caption, and booking-hours rule works out of the box. Replace it with real cafe details before launch.
 
 ## Run locally
 
@@ -20,19 +20,36 @@ npm run preview
 
 ## Replacing sample data
 
-All copy, opening hours, menu items, FAQs, sample quotes, WhatsApp number, and photo paths live in `src/data/cafe.js`:
+All copy, opening hours, menu items, daily rhythm shifts, gallery captions, FAQs, sample quotes, WhatsApp number, and photo paths live in `src/data/cafe.js`:
 
-1. Replace `name`, `city`, `timeZone`, `address`, `currency`, `hours`, `menuTabs`, `story`, `craft`, `gatherings`, `faqs`, and `reviews` (set `reviews: []` to omit the Guest notes section).
+1. Replace `name`, `city`, `timeZone`, `address`, `currency`, `hours`, `menuTabs`, `dailyRhythm`, `story`, `gallery` (including `caption`), `craft`, `gatherings`, `faqs`, and `reviews` (set `reviews: []` to omit the Guest notes section).
 2. Add your real `whatsappNumber` (digits with country code), `phoneHref`, `googleMapsUrl`, and `instagramUrl`.
 3. Set `isSampleData: false` to hide the sample-data notes.
 4. Update `<title>` and `<meta name="description">` in `index.html`.
 5. Swap any images in `public/images/` while keeping the filenames or updating paths in `src/data/cafe.js`.
 
-## Accessibility & design restraint
+## Section rhythm
 
-- Flat surfaces in the exact 8-color palette, with soft shadows only on the sticky header and phone action bar.
-- Single gentle hero entrance on load and a `200ms` crossfade on menu tab switches; full `prefers-reduced-motion: reduce` support.
-- Roving-`tabIndex` arrow-key navigation on `Morning` / `Afternoon` / `Evening` tabs, synced with the **Three parts of the day** section.
+Alternating full-bleed bands inside `<main>`:
+
+1. **Hero** (dark, full-width edge-to-edge) — Live open/closed status & clock line, oversized `Instrument Serif` title, dual CTAs, and bottom mono info rail.
+2. **Menu through the day** (light) — Sliding pill tabs (`Morning`, `Afternoon`, `Evening`) with 12-col split list + sticky photo and preset reservation button.
+3. **Three shifts of light** (dark) — 3-photo `4/3` triptych linking straight into each menu tab.
+4. **Our story** (light) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
+5. **Inside the room** (light) — Uneven 5-photo lookbook with hover captions and full keyboard-trapped lightbox.
+6. **Sourcing & kitchen** (dark) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
+7. **The long table** (light) — Group booking showcase prefilling `6` guests at `18:00`.
+8. **Guest notes** (dark) — Asymmetric editorial pull-quotes (clearly labeled sample data).
+9. **Good to know** (light) — Sticky heading paired with accessible `inert` accordion items.
+10. **Reserve a table** (dark) — Single Warm Chalk form panel with opening-hours validation, quick time/guest chips, and WhatsApp message builder.
+
+The transparent sticky **Header** and 3-band **Footer** (`Visit us`) stay static without scroll-reveal animations.
+
+## Accessibility & motion
+
+- GPU-composited scroll and load animations on every `<section>` inside `<main>`, with `Header` and `VisitFooter` kept strictly free of entrance animations; full `prefers-reduced-motion: reduce` support.
+- Flat editorial surfaces with soft shadows reserved strictly for the scrolled sticky header and mobile action bar.
+- Roving-`tabIndex` arrow-key navigation on `Morning` / `Afternoon` / `Evening` tabs, synced with the **Three shifts of light** section.
 - Full `Tab` / `Shift+Tab` focus trap, `ArrowLeft` / `ArrowRight`, and `Escape` close with focus restoration in the gallery lightbox.
 - Multi-error validation summary (`role="alert"`) with clickable field links, inline errors, past-date blocking, and opening-hours validation on the booking form.
 - Collapsed FAQ panels marked `inert`, and scroll padding/margins tuned so keyboard focus clears both the sticky header and bottom action bar.

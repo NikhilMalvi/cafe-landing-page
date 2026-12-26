@@ -8,7 +8,7 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
     <section
       ref={sectionRef}
       id="gatherings"
-      className={`surface-dark section motion-section motion-clip-x${visible ? ' is-in' : ''}`}
+      className={`surface-light section section-divider-light motion-section motion-clip-x${visible ? ' is-in' : ''}`}
       aria-labelledby="gatherings-heading"
     >
       <div className="container gatherings-spread">
@@ -24,8 +24,8 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
         </div>
 
         <div className="gatherings-copy anim-slide-right" style={{ '--stagger': '80ms' }}>
-          <h2 id="gatherings-heading" className="heading-section">
-            {gatherings.heading}
+          <h2 id="gatherings-heading" className="display-section">
+            The long <em>table</em>
           </h2>
 
           <p className="gatherings-desc">{gatherings.description}</p>
@@ -37,8 +37,8 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
                 className="gatherings-spec-row anim-rise"
                 style={{ '--stagger': `${140 + idx * 50}ms` }}
               >
-                <dt className="gatherings-spec-label">{row.label}</dt>
-                <dd className="gatherings-spec-value tabular">{row.value}</dd>
+                <dt className="gatherings-spec-label mono">{row.label}</dt>
+                <dd className="gatherings-spec-value">{row.value}</dd>
               </div>
             ))}
           </dl>
@@ -46,10 +46,10 @@ export default function GatheringsSection({ gatherings, onRequestGroup }) {
           <div className="gatherings-actions anim-rise" style={{ '--stagger': '340ms' }}>
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-espresso"
               onClick={onRequestGroup}
             >
-              <span>Request a group table</span>
+              <span>Request the long table</span>
               <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>

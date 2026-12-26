@@ -78,15 +78,15 @@ export default function GallerySection({ photos }) {
     <section
       ref={sectionRef}
       id="gallery"
-      className={`surface-light section section-divider-light motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="gallery-heading"
     >
       <div className="container">
         <div className="gallery-header anim-rise">
-          <h2 id="gallery-heading" className="heading-section">
-            Inside the cafe
+          <h2 id="gallery-heading" className="display-section">
+            Inside <em>the room</em>
           </h2>
-          <p className="gallery-hint">Select any photo to view full size</p>
+          <p className="gallery-hint mono">5 views · Select to expand</p>
         </div>
 
         <div className="gallery-grid">
@@ -111,6 +111,11 @@ export default function GallerySection({ photos }) {
                 decoding="async"
                 style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
               />
+              {photo.caption && (
+                <span className="gallery-caption-tag mono" aria-hidden="true">
+                  {photo.caption}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -130,8 +135,8 @@ export default function GallerySection({ photos }) {
           }}
         >
           <div className="lightbox-topbar">
-            <span className="lightbox-count tabular" aria-live="polite">
-              {selectedIndex + 1} / {photos.length}
+            <span className="lightbox-count mono" aria-live="polite">
+              {String(selectedIndex + 1).padStart(2, '0')} / {String(photos.length).padStart(2, '0')}
             </span>
             <button
               ref={closeBtnRef}

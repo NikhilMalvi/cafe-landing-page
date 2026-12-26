@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { formatClockNow, formatTime12h, getCafeNow } from '../utils/time.js';
 
-export default function Hero({ city, timeZone, headline, description, status, hours, image }) {
+export default function Hero({ city, timeZone, description, status, hours, image }) {
   const [clock, setClock] = useState(() => formatClockNow(timeZone));
 
   useEffect(() => {
@@ -18,7 +18,7 @@ export default function Hero({ city, timeZone, headline, description, status, ho
     ? 'Closed today'
     : todayEntry?.open && todayEntry?.close
       ? `${formatTime12h(todayEntry.open)} – ${formatTime12h(todayEntry.close)}`
-      : '[OPENING HOURS]';
+      : 'Check hours';
 
   const dotClass =
     status.isOpen === true
@@ -41,38 +41,47 @@ export default function Hero({ city, timeZone, headline, description, status, ho
         />
         <div className="hero-canvas-scrim" aria-hidden="true" />
 
-        <div className="container hero-canvas-content">
-          <div className="hero-canvas-bottom">
-            <div className="hero-headline-block">
-              <p className="hero-status-line tabular anim-hero-1" role="status" aria-live="polite">
+        <div className="container hero-layout">
+          <div className="hero-main-row">
+            <div className="hero-title-group">
+              <p className="hero-status-line mono anim-hero-1" role="status" aria-live="polite">
                 <span className={dotClass} aria-hidden="true" />
                 <span>{status.label}</span>
-                <span className="hero-status-sep" aria-hidden="true">·</span>
+                <span className="hero-sep" aria-hidden="true">/</span>
                 <span>{city} {clock}</span>
               </p>
 
-              <h1 id="hero-heading" className="heading-hero anim-hero-2">
-                {headline}
+              <h1 id="hero-heading" className="display-hero anim-hero-2">
+                Linden <em>House</em>
               </h1>
 
               <p className="hero-description anim-hero-3">{description}</p>
             </div>
 
-            <div className="hero-action-cluster anim-hero-4">
-              <div className="hero-actions">
-                <a href="#book" className="btn btn-primary">
-                  Book a table
-                </a>
-                <a href="#menu" className="btn btn-hero-ghost">
-                  <span>See menu</span>
-                  <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
-                </a>
-              </div>
-              <a href="#visit" className="hero-inline-meta tabular">
-                <span>Today {todayHoursLabel}</span>
-                <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            <div className="hero-cta-group anim-hero-4">
+              <a href="#book" className="btn btn-brass">
+                Reserve a table
+              </a>
+              <a href="#menu" className="btn btn-hero-outline">
+                <span>Explore menu</span>
+                <ArrowDown size={16} strokeWidth={1.5} aria-hidden="true" />
               </a>
             </div>
+          </div>
+
+          <div className="hero-bottom-rail mono anim-hero-4">
+            <div className="hero-rail-item">
+              <span className="hero-rail-label">Location</span>
+              <span>12th Main, Indiranagar</span>
+            </div>
+            <div className="hero-rail-item">
+              <span className="hero-rail-label">Hours today</span>
+              <span>{todayHoursLabel}</span>
+            </div>
+            <a href="#visit" className="hero-rail-link">
+              <span>Directions &amp; contact</span>
+              <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>

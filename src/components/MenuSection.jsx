@@ -40,8 +40,8 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
     >
       <div className="container">
         <div className="menu-header anim-rise">
-          <h2 id="menu-heading" className="heading-section">
-            Menu through the day
+          <h2 id="menu-heading" className="display-section">
+            Menu <em>through the day</em>
           </h2>
 
           <div className="menu-controls">
@@ -77,8 +77,8 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
               </div>
             </div>
 
-            <p className="menu-meta tabular">
-              {activeTab.windowLabel} · Prices in {currency}
+            <p className="menu-meta mono">
+              {activeTab.windowLabel} · {currency}
             </p>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
                   <span className="menu-item-name">{item.name}</span>
                   <span className="menu-item-desc">{item.description}</span>
                 </div>
-                <span className="menu-item-price tabular">{item.price}</span>
+                <span className="menu-item-price mono">{item.price}</span>
               </li>
             ))}
           </ul>
@@ -119,16 +119,16 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
               />
             </div>
             <figcaption className="menu-photo-footer">
-              <div className="menu-photo-meta tabular">
+              <div className="menu-photo-meta mono">
                 <span className="menu-photo-label">{activeTab.label} service</span>
                 <span>{activeTab.windowLabel}</span>
               </div>
               <button
                 type="button"
-                className="menu-book-link"
+                className="editorial-link"
                 onClick={() => onBookForTab(activeTab)}
               >
-                <span>Book for {activeTab.label.toLowerCase()}</span>
+                <span>Reserve for {activeTab.label.toLowerCase()}</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>
             </figcaption>

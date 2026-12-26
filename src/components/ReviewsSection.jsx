@@ -7,38 +7,54 @@ export default function ReviewsSection({ reviews, isSample }) {
     return null;
   }
 
-  const list = reviews.slice(0, 3);
+  const [featured, ...others] = reviews.slice(0, 3);
 
   return (
     <section
       ref={sectionRef}
       id="reviews"
-      className={`surface-light section section-divider-light motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="reviews-heading"
     >
       <div className="container">
         <div className="reviews-header anim-rise">
-          <h2 id="reviews-heading" className="heading-section">
-            Guest notes
+          <h2 id="reviews-heading" className="display-section">
+            Guest <em>notes</em>
           </h2>
           {isSample && (
-            <p className="reviews-sample-note">
+            <p className="reviews-sample-note mono">
               Sample quotes — replace before launch
             </p>
           )}
         </div>
 
-        <div className="reviews-grid">
-          {list.map((item, idx) => (
-            <blockquote
-              key={`${item.author}-${idx}`}
-              className="review-quote anim-rise"
-              style={{ '--stagger': `${80 + idx * 80}ms` }}
-            >
-              <p className="review-text">“{item.quote}”</p>
-              <footer className="review-author">{item.author}</footer>
+        <div className="reviews-asymmetric">
+          <figure
+            className="review-featured anim-rise"
+            style={{ '--stagger': '70ms' }}
+          >
+            <blockquote>
+              <p className="review-featured-text">“{featured.quote}”</p>
             </blockquote>
-          ))}
+            <figcaption className="review-author review-author-featured mono">
+              {featured.author}
+            </figcaption>
+          </figure>
+
+          <div className="reviews-stack">
+            {others.map((item, idx) => (
+              <figure
+                key={`${item.author}-${idx}`}
+                className="review-secondary anim-rise"
+                style={{ '--stagger': `${140 + idx * 80}ms` }}
+              >
+                <blockquote>
+                  <p className="review-secondary-text">“{item.quote}”</p>
+                </blockquote>
+                <figcaption className="review-author mono">{item.author}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

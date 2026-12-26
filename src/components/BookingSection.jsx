@@ -236,8 +236,8 @@ export default function BookingSection({ cafe, preset }) {
     >
       <div className="container booking-grid">
         <div className="booking-intro anim-rise">
-          <h2 id="book-heading" className="heading-section">
-            Book a table
+          <h2 id="book-heading" className="display-section">
+            Reserve a <em>table</em>
           </h2>
 
           <p className="booking-lead">
@@ -265,7 +265,7 @@ export default function BookingSection({ cafe, preset }) {
           </p>
         </div>
 
-        <div className="booking-panel surface-white anim-panel-rise" style={{ '--stagger': '100ms' }}>
+        <div className="booking-panel surface-chalk anim-panel-rise" style={{ '--stagger': '100ms' }}>
           {submittedData ? (
             <div className="booking-confirm anim-confirm" role="status" aria-live="polite">
               <h3 className="booking-confirm-title">
@@ -283,7 +283,7 @@ export default function BookingSection({ cafe, preset }) {
                     href={submittedData.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn-primary"
+                    className="btn btn-brass"
                   >
                     <span>Open WhatsApp again</span>
                     <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
@@ -504,7 +504,7 @@ export default function BookingSection({ cafe, preset }) {
                 )}
               </div>
 
-              <button type="submit" className="btn btn-primary btn-full">
+              <button type="submit" className="btn btn-espresso btn-full">
                 <span>Send booking on WhatsApp</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} aria-hidden="true" />
               </button>

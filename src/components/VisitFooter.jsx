@@ -27,15 +27,15 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
       <div className="container">
         <div className="visit-top-row">
           <div className="visit-title-block">
-            <h2 id="visit-heading" className="heading-section">
-              Visit us
+            <h2 id="visit-heading" className="display-section">
+              Visit <em>us</em>
             </h2>
             <p className="visit-address">{cafe.address}</p>
           </div>
 
           <div className="visit-cta-group">
-            <a href="#book" className="btn btn-primary">
-              Book a table
+            <a href="#book" className="btn btn-brass">
+              Reserve a table
             </a>
             {cafe.googleMapsUrl ? (
               <a
@@ -170,28 +170,28 @@ export default function VisitFooter({ cafe, hasReviews = false }) {
                 <a href="#menu" className="footer-nav-link">Menu through the day</a>
               </li>
               <li>
-                <a href="#rhythm" className="footer-nav-link">Three parts of the day</a>
+                <a href="#rhythm" className="footer-nav-link">Three shifts of light</a>
               </li>
               <li>
                 <a href="#story" className="footer-nav-link">Our story</a>
               </li>
               <li>
-                <a href="#craft" className="footer-nav-link">Sourcing and kitchen</a>
+                <a href="#gallery" className="footer-nav-link">Inside the room</a>
               </li>
               <li>
-                <a href="#gallery" className="footer-nav-link">Inside the cafe</a>
+                <a href="#craft" className="footer-nav-link">Sourcing &amp; kitchen</a>
               </li>
               <li>
-                <a href="#gatherings" className="footer-nav-link">Group tables</a>
-              </li>
-              <li>
-                <a href="#faq" className="footer-nav-link">Good to know</a>
+                <a href="#gatherings" className="footer-nav-link">The long table</a>
               </li>
               {hasReviews && (
                 <li>
                   <a href="#reviews" className="footer-nav-link">Guest notes</a>
                 </li>
               )}
+              <li>
+                <a href="#faq" className="footer-nav-link">Good to know</a>
+              </li>
             </ul>
           </nav>
         </div>

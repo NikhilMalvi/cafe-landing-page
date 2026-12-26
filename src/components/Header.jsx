@@ -3,8 +3,8 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_ITEMS = [
   { label: 'Menu', href: '#menu' },
-  { label: 'Our story', href: '#story' },
-  { label: 'Group tables', href: '#gatherings' },
+  { label: 'Story', href: '#story' },
+  { label: 'Room', href: '#gallery' },
   { label: 'Visit', href: '#visit' },
 ];
 
@@ -15,7 +15,7 @@ export default function Header({ cafeName }) {
   const toggleRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 48);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -75,8 +75,8 @@ export default function Header({ cafeName }) {
         </nav>
 
         <div className="header-actions">
-          <a href="#book" className="btn btn-primary header-cta">
-            Book a table
+          <a href="#book" className="btn btn-brass header-cta">
+            Reserve
           </a>
 
           <button
@@ -117,10 +117,10 @@ export default function Header({ cafeName }) {
             </ul>
             <a
               href="#book"
-              className="btn btn-primary btn-full mobile-menu-cta"
+              className="btn btn-brass btn-full mobile-menu-cta"
               onClick={closeMenu}
             >
-              Book a table
+              Reserve a table
             </a>
           </div>
         </nav>

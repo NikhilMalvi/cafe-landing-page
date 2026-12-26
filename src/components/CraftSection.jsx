@@ -7,26 +7,28 @@ export default function CraftSection({ craft }) {
     <section
       ref={sectionRef}
       id="craft"
-      className={`surface-light section section-divider-light motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-dark section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="craft-heading"
     >
       <div className="container">
-        <div className="craft-header anim-rise">
-          <h2 id="craft-heading" className="heading-section">
-            {craft.heading}
-          </h2>
-          <p className="craft-intro">{craft.intro}</p>
-        </div>
+        <div className="craft-top-split">
+          <div className="photo-frame craft-feature-media anim-media-settle">
+            <img
+              src={craft.image.src}
+              alt={craft.image.alt}
+              width={craft.image.width}
+              height={craft.image.height}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
 
-        <div className="photo-frame craft-showcase anim-media-settle" style={{ '--stagger': '80ms' }}>
-          <img
-            src={craft.image.src}
-            alt={craft.image.alt}
-            width={craft.image.width}
-            height={craft.image.height}
-            loading="lazy"
-            decoding="async"
-          />
+          <div className="craft-top-copy anim-rise" style={{ '--stagger': '90ms' }}>
+            <h2 id="craft-heading" className="display-section">
+              Sourcing <em>&amp; kitchen</em>
+            </h2>
+            <p className="craft-intro">{craft.intro}</p>
+          </div>
         </div>
 
         <div className="craft-ledger">
@@ -36,7 +38,7 @@ export default function CraftSection({ craft }) {
               className="craft-pillar anim-rise"
               style={{ '--stagger': `${120 + idx * 70}ms` }}
             >
-              <p className="craft-pillar-meta">{pillar.meta}</p>
+              <p className="craft-pillar-meta mono">{pillar.meta}</p>
               <h3 className="craft-pillar-title">{pillar.title}</h3>
               <p className="craft-pillar-desc">{pillar.description}</p>
             </div>
