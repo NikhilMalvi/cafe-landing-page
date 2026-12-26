@@ -14,7 +14,7 @@ export default function FaqSection({ faqs }) {
     <section
       ref={sectionRef}
       id="faq"
-      className={`surface-sage section motion-section${visible ? ' is-in' : ''}`}
+      className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="faq-heading"
     >
       <div className="container faq-layout">

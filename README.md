@@ -1,6 +1,6 @@
 # Linden House — Cafe Landing Page
 
-Single-page React landing page built with Vite using a botanical hospitality color system (**Deep Linden Pine `#142D25`**, **Deep Pine Footer `#0F241D`**, **Roasted Terracotta-Espresso `#3C2018`**, **Midnight Petrol `#152B33`**, **Warm Cream `#FBF7F0`**, **Botanical Sage Mist `#E4ECE1`**, **Warm Sand-Apricot `#F4E9D9`**, **Warm Chalk `#FCF9F3`**, **Burnt Terracotta `#A8462A`**, **Honey Brass `#DF9F4F`**, and **Crimson `#BE123C`** for form errors), paired with **`Instrument Serif`**, **`Plus Jakarta Sans`**, and **`IBM Plex Mono`**, plus 12 unique cafe photographs.
+Single-page React landing page built with Vite using a restrained **60-30-10** palette drawn from the cafe room (**60% Warm Linen `#F7F4EE`** / **Warm Chalk `#FCFAF6`**, **30% Deep Linden Pine `#152822`** / **Footer `#10201B`**, **10% Burnished Brass `#C98E48`** with accessible `#8C5C24` on light and `#E3B474` on dark, plus **Crimson `#BE123C`** strictly for form errors), paired with **`Instrument Serif`**, **`Plus Jakarta Sans`**, and **`IBM Plex Mono`**, and 12 unique cafe photographs.
 
 > **Sample data:** Currently populated with fictional preview data (`Linden House`, Indiranagar, Bengaluru) so every section, menu tab, live open status, gallery caption, and booking-hours rule works out of the box. Replace it with real cafe details before launch.
 
@@ -33,14 +33,14 @@ All copy, opening hours, menu items, daily rhythm shifts, gallery captions, FAQs
 Alternating full-bleed bands inside `<main>`:
 
 1. **Hero** (dark, full-width edge-to-edge) — Live open/closed status & clock line, upright `Instrument Serif` title, dual CTAs, and bottom mono info rail.
-2. **Menu through the day** (light) — Tabbed menu (`Morning`, `Afternoon`, `Evening`) shifting accents dynamically per time of day, with 12-col split list + sticky photo and preset reservation button.
+2. **Menu through the day** (light) — Tabbed menu (`Morning`, `Afternoon`, `Evening`) with 12-col split list + sticky photo and preset reservation button.
 3. **Morning to night** (dark) — 3-photo `4/3` triptych linking straight into each menu tab.
-4. **Our story** (sage) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
+4. **Our story** (light) — Full-bleed 50/50 split with edge-to-edge photography and three key facts.
 5. **Inside the room** (light) — Uneven 5-photo lookbook with hover captions and full keyboard-trapped lightbox.
-6. **Coffee and kitchen** (roasted cocoa) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
-7. **Group tables** (sand) — Group booking showcase prefilling `6` guests at `18:00`.
-8. **Guest notes** (midnight petrol) — Asymmetric upright pull-quotes (clearly labeled preview reviews).
-9. **Good to know** (sage) — Sticky heading paired with accessible `inert` accordion items.
+6. **Coffee and kitchen** (dark) — Asymmetric `16/10` lead image over a 4-column hairline origin ledger.
+7. **Group tables** (light) — Group booking showcase prefilling `6` guests at `18:00`.
+8. **Guest notes** (dark) — Asymmetric upright pull-quotes (clearly labeled preview reviews).
+9. **Good to know** (light) — Sticky heading paired with accessible `inert` accordion items.
 10. **Reserve a table** (dark) — Single Warm Chalk form panel with opening-hours validation, quick time/guest buttons, and WhatsApp message builder.
 
 The transparent sticky **Header** and 3-band **Footer** (`Visit us`) stay static without scroll-reveal animations.

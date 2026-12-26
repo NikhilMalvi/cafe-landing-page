@@ -1,51 +1,44 @@
-/* Linden House — botanical hospitality flagship stylesheet.
- * Palette: Deep Linden Pine (#142D25), Pine Footer (#0F241D), Roasted Cocoa (#3C2018),
- *          Midnight Petrol (#152B33), Warm Cream (#FBF7F0), Sage Mist (#E4ECE1),
- *          Sand Apricot (#F4E9D9), Warm Chalk (#FCF9F3), Burnt Terracotta (#A8462A),
- *          Honey Brass (#DF9F4F), Crimson (#BE123C).
+/* Linden House — 60-30-10 calm architectural cafe stylesheet.
+ * Palette: 60% Warm Linen (#F7F4EE) / Warm Chalk (#FCFAF6),
+ *          30% Deep Linden Pine (#152822) / Footer (#10201B),
+ *          10% Burnished Brass (#C98E48; #8C5C24 on light, #E3B474 on dark),
+ *          Semantic only: green open/today state, Crimson (#BE123C) form errors.
  * Type:    Instrument Serif (display) + Plus Jakarta Sans (body/UI) + IBM Plex Mono (prices/meta).
- * Motion:  Tailored GPU-composited animations on every <section> inside <main>; Header & Footer static.
+ * Motion:  One calm fade-and-rise on <section> elements inside <main>; Header & Footer static.
  */
 :root {
-  /* Palette */
-  --ink-deep: #142d25;
-  --ink-surface: #1d3f34;
-  --pine-deep: #0f241d;
-  --cocoa: #3c2018;
-  --cocoa-surface: #4f2b20;
-  --petrol: #152b33;
-  --petrol-surface: #1e3b46;
-  --bone: #fbf7f0;
-  --bone-raised: #efe7d9;
-  --sage: #e4ece1;
-  --sage-raised: #d5e1d1;
-  --sand: #f4e9d9;
-  --sand-raised: #eadac2;
-  --chalk: #fcf9f3;
-  --text-dark: #16241d;
-  --text-muted-light: #4b574f;
-  --text-muted-sage: #3c5144;
-  --text-muted-sand: #5c483c;
-  --text-light: #f9f5ee;
-  --text-muted-dark: #cad9cf;
-  --text-muted-cocoa: #e6d3c3;
-  --text-muted-petrol: #bed2d6;
-  --brass: #df9f4f;
-  --brass-hover: #e9ad62;
-  --brass-soft: #e8b872;
-  --terracotta: #a8462a;
-  --terracotta-hover: #8f3a22;
-  --terracotta-text: #9c3e23;
-  --terracotta-soft: #f2b497;
-  --forest: #1a4a3a;
-  --forest-soft: #b8e0c7;
+  /* 30% Deep Linden Pine */
+  --ink-deep: #152822;
+  --ink-surface: #1f3930;
+  --pine-deep: #10201b;
+
+  /* 60% Warm Linen */
+  --bone: #f7f4ee;
+  --bone-raised: #ede7dc;
+  --chalk: #fcfaf6;
+
+  /* Text roles */
+  --text-dark: #18221e;
+  --text-muted-light: #4f5953;
+  --text-light: #f7f4ee;
+  --text-muted-dark: #c7d2cc;
+
+  /* 10% Burnished Brass accent */
+  --brass: #c98e48;
+  --brass-hover: #d8a15e;
+  --brass-light: #e3b474;
+  --brass-ink: #8c5c24;
+
+  /* Semantic state colors */
   --open-green: #4ade80;
-  --closed-coral: #e88267;
+  --closed-coral: #e0907a;
   --crimson: #be123c;
-  --rule-light: rgba(22, 36, 29, 0.13);
-  --rule-light-strong: rgba(22, 36, 29, 0.25);
-  --rule-dark: rgba(249, 245, 238, 0.16);
-  --rule-dark-strong: rgba(249, 245, 238, 0.36);
+
+  /* Hairlines */
+  --rule-light: rgba(24, 34, 30, 0.12);
+  --rule-light-strong: rgba(24, 34, 30, 0.24);
+  --rule-dark: rgba(247, 244, 238, 0.15);
+  --rule-dark-strong: rgba(247, 244, 238, 0.34);
 
   /* Spacing rhythm */
   --s1: 8px;
@@ -170,13 +163,13 @@ button {
 }
 
 /* Focus rings */
-:is(.surface-dark, .surface-cocoa, .surface-petrol) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--brass-soft);
+.surface-dark :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brass-light);
   outline-offset: 3px;
 }
 
-:is(.surface-light, .surface-sage, .surface-sand, .surface-chalk) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 2px solid var(--forest);
+:is(.surface-light, .surface-chalk) :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--ink-deep);
   outline-offset: 3px;
 }
 
@@ -206,29 +199,9 @@ button {
   color: var(--text-muted-dark);
 }
 
-.surface-cocoa {
-  background-color: var(--cocoa);
-  color: var(--text-muted-cocoa);
-}
-
-.surface-petrol {
-  background-color: var(--petrol);
-  color: var(--text-muted-petrol);
-}
-
 .surface-light {
   background-color: var(--bone);
   color: var(--text-muted-light);
-}
-
-.surface-sage {
-  background-color: var(--sage);
-  color: var(--text-muted-sage);
-}
-
-.surface-sand {
-  background-color: var(--sand);
-  color: var(--text-muted-sand);
 }
 
 .container {
@@ -285,11 +258,11 @@ button {
   text-wrap: balance;
 }
 
-:is(.surface-dark, .surface-cocoa, .surface-petrol) .display-section {
+.surface-dark .display-section {
   color: var(--text-light);
 }
 
-:is(.surface-light, .surface-sage, .surface-sand) .display-section {
+.surface-light .display-section {
   color: var(--text-dark);
 }
 
@@ -346,15 +319,6 @@ button {
   background-color: var(--ink-surface);
 }
 
-.btn-terracotta {
-  background-color: var(--terracotta);
-  color: #ffffff;
-}
-
-.btn-terracotta:hover {
-  background-color: var(--terracotta-hover);
-}
-
 .btn-secondary-dark {
   background-color: transparent;
   border-color: var(--rule-dark-strong);
@@ -367,14 +331,14 @@ button {
 }
 
 .btn-hero-outline {
-  background-color: rgba(15, 36, 29, 0.62);
-  border-color: rgba(249, 245, 238, 0.44);
+  background-color: rgba(16, 32, 27, 0.62);
+  border-color: rgba(247, 244, 238, 0.42);
   color: var(--text-light);
 }
 
 .btn-hero-outline:hover {
   background-color: var(--ink-deep);
-  border-color: var(--brass-soft);
+  border-color: var(--brass-light);
 }
 
 .btn-outline-light-panel {
@@ -423,22 +387,6 @@ button {
 
 .surface-light .photo-frame {
   background-color: var(--bone-raised);
-}
-
-.surface-sage .photo-frame {
-  background-color: var(--sage-raised);
-}
-
-.surface-sand .photo-frame {
-  background-color: var(--sand-raised);
-}
-
-.surface-cocoa .photo-frame {
-  background-color: var(--cocoa-surface);
-}
-
-.surface-petrol .photo-frame {
-  background-color: var(--petrol-surface);
 }
 
 .photo-frame img {
@@ -815,24 +763,6 @@ button {
 /* -------------------------------------------------------------------------- */
 /* Menu through the day                                                       */
 /* -------------------------------------------------------------------------- */
-#menu {
-  --tab-accent: var(--forest);
-  --tab-pill-bg: #dce8df;
-  --tab-pill-ink: #163b2f;
-}
-
-#menu[data-active-tab='afternoon'] {
-  --tab-accent: var(--terracotta);
-  --tab-pill-bg: #f6e2d9;
-  --tab-pill-ink: #7c2e18;
-}
-
-#menu[data-active-tab='evening'] {
-  --tab-accent: var(--petrol);
-  --tab-pill-bg: #dce7eb;
-  --tab-pill-ink: #152e38;
-}
-
 .menu-header {
   display: grid;
   grid-template-columns: 1fr;
@@ -869,10 +799,8 @@ button {
   inset: 0 auto 0 0;
   width: calc(100% / 3);
   border-radius: var(--r-control);
-  background-color: var(--tab-accent);
-  transition:
-    transform 240ms var(--ease),
-    background-color 240ms var(--ease);
+  background-color: var(--ink-deep);
+  transition: transform 240ms var(--ease);
   pointer-events: none;
   z-index: 0;
 }
@@ -954,11 +882,10 @@ button {
   font-size: 15px;
   line-height: 1.4;
   font-weight: 500;
-  color: var(--tab-accent);
+  color: var(--brass-ink);
   white-space: nowrap;
   flex-shrink: 0;
   padding-top: 4px;
-  transition: color 240ms var(--ease);
 }
 
 .menu-photo-column {
@@ -997,12 +924,9 @@ button {
   width: fit-content;
   padding: 4px 8px;
   border-radius: var(--r-tag);
-  background-color: var(--tab-pill-bg);
-  color: var(--tab-pill-ink);
+  background-color: var(--bone-raised);
+  color: var(--text-dark);
   font-weight: 500;
-  transition:
-    background-color 240ms var(--ease),
-    color 240ms var(--ease);
 }
 
 @media (min-width: 768px) {
@@ -1015,28 +939,10 @@ button {
   }
 
   .tab-btn {
-    padding: 10px var(--s3);
+    padding: 8px var(--s3);
   }
 
-  #menu {
-  --tab-accent: var(--forest);
-  --tab-pill-bg: #dce8df;
-  --tab-pill-ink: #163b2f;
-}
-
-#menu[data-active-tab='afternoon'] {
-  --tab-accent: var(--terracotta);
-  --tab-pill-bg: #f6e2d9;
-  --tab-pill-ink: #7c2e18;
-}
-
-#menu[data-active-tab='evening'] {
-  --tab-accent: var(--petrol);
-  --tab-pill-bg: #dce7eb;
-  --tab-pill-ink: #152e38;
-}
-
-.menu-header {
+  .menu-header {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
   }
@@ -1087,18 +993,9 @@ button {
 }
 
 .rhythm-item {
-  --phase-accent: var(--forest-soft);
   display: flex;
   flex-direction: column;
   gap: var(--s3);
-}
-
-.rhythm-item[data-phase='afternoon'] {
-  --phase-accent: var(--terracotta-soft);
-}
-
-.rhythm-item[data-phase='evening'] {
-  --phase-accent: var(--brass-soft);
 }
 
 .rhythm-photo {
@@ -1118,7 +1015,7 @@ button {
 .rhythm-window {
   font-size: 13px;
   line-height: 20px;
-  color: var(--phase-accent);
+  color: var(--brass-light);
 }
 
 .rhythm-title {
@@ -1159,8 +1056,8 @@ button {
 }
 
 .rhythm-jump-btn:hover {
-  color: var(--phase-accent);
-  text-decoration-color: var(--phase-accent);
+  color: var(--brass-light);
+  text-decoration-color: var(--brass-light);
 }
 
 @media (min-width: 768px) {
@@ -1194,7 +1091,7 @@ button {
 
 .story-bleed-media {
   overflow: hidden;
-  background-color: var(--sage-raised);
+  background-color: var(--bone-raised);
 }
 
 .story-bleed-media img {
@@ -1240,7 +1137,7 @@ button {
 
 .story-fact-label {
   font-size: 13px;
-  color: var(--terracotta-text);
+  color: var(--text-muted-light);
 }
 
 .story-fact-value {
@@ -1481,14 +1378,14 @@ button {
 .craft-intro {
   font-size: 17px;
   line-height: 1.65;
-  color: var(--text-muted-cocoa);
+  color: var(--text-muted-dark);
   max-width: 44ch;
 }
 
 .craft-ledger {
   display: grid;
   grid-template-columns: 1fr;
-  border-top: 1px solid rgba(250, 243, 234, 0.18);
+  border-top: 1px solid var(--rule-dark);
 }
 
 .craft-pillar {
@@ -1496,13 +1393,13 @@ button {
   flex-direction: column;
   gap: var(--s1);
   padding-block: var(--s3);
-  border-bottom: 1px solid rgba(250, 243, 234, 0.18);
+  border-bottom: 1px solid var(--rule-dark);
 }
 
 .craft-pillar-meta {
   font-size: 13px;
   line-height: 20px;
-  color: var(--brass-soft);
+  color: var(--brass-light);
 }
 
 .craft-pillar-title {
@@ -1516,7 +1413,7 @@ button {
 .craft-pillar-desc {
   font-size: 15px;
   line-height: 1.6;
-  color: var(--text-muted-cocoa);
+  color: var(--text-muted-dark);
 }
 
 @media (min-width: 768px) {
@@ -1574,7 +1471,7 @@ button {
 .gatherings-desc {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--text-muted-sand);
+  color: var(--text-muted-light);
 }
 
 .gatherings-specs {
@@ -1593,7 +1490,7 @@ button {
 
 .gatherings-spec-label {
   font-size: 13px;
-  color: var(--terracotta-text);
+  color: var(--text-muted-light);
 }
 
 .gatherings-spec-value {
@@ -1636,7 +1533,7 @@ button {
 .reviews-sample-note {
   font-size: 13px;
   line-height: 20px;
-  color: var(--text-muted-petrol);
+  color: var(--text-muted-dark);
 }
 
 .reviews-asymmetric {
@@ -1686,11 +1583,11 @@ button {
 .review-author {
   font-size: 13px;
   line-height: 20px;
-  color: var(--forest-soft);
+  color: var(--text-muted-dark);
 }
 
 .review-author-featured {
-  color: var(--brass-soft);
+  color: var(--brass-light);
 }
 
 @media (min-width: 768px) {
@@ -1728,7 +1625,7 @@ button {
 .faq-intro {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--text-muted-sage);
+  color: var(--text-muted-light);
   max-width: 34ch;
 }
 
@@ -1784,13 +1681,13 @@ button {
 }
 
 .faq-trigger[aria-expanded='true'] .faq-question {
-  color: var(--forest);
+  color: var(--text-dark);
 }
 
 .faq-trigger[aria-expanded='true'] .faq-icon {
-  background-color: var(--terracotta);
-  border-color: var(--terracotta);
-  color: #ffffff;
+  background-color: var(--ink-deep);
+  border-color: var(--ink-deep);
+  color: var(--bone);
 }
 
 .faq-trigger[aria-expanded='true'] .faq-icon-svg {
@@ -1823,7 +1720,7 @@ button {
 .faq-answer {
   font-size: 16px;
   line-height: 1.65;
-  color: var(--text-muted-sage);
+  color: var(--text-muted-light);
   max-width: 58ch;
 }
 
@@ -1886,7 +1783,7 @@ button {
 .booking-step-num {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--brass-soft);
+  color: var(--brass-light);
 }
 
 .booking-note {
@@ -1930,11 +1827,11 @@ button {
 .preset-note {
   padding: 12px var(--s2);
   border-radius: var(--r-input);
-  background-color: var(--sage);
+  background-color: var(--bone-raised);
   font-size: 14px;
   line-height: 20px;
   font-weight: 500;
-  color: var(--forest);
+  color: var(--text-dark);
 }
 
 .error-summary {
@@ -2060,8 +1957,8 @@ button {
 }
 
 .choice-pill-btn[aria-pressed='true'] {
-  background-color: var(--forest);
-  border-color: var(--forest);
+  background-color: var(--ink-deep);
+  border-color: var(--ink-deep);
   color: var(--bone);
 }
 

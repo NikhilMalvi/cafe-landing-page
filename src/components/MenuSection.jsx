@@ -35,7 +35,6 @@ export default function MenuSection({ tabs, activeId, onTabChange, onBookForTab,
     <section
       ref={sectionRef}
       id="menu"
-      data-active-tab={activeTab.id}
       className={`surface-light section motion-section${visible ? ' is-in' : ''}`}
       aria-labelledby="menu-heading"
     >
